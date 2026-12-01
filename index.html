@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amela Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+  /* Layout: the final Figma screens, exported as images and shown one at a time.
+     Clickable areas sit exactly on the Figma buttons (same links as the Figma prototype).
+     Only the first screen adds live motion: the sunflower shadows behind its text layer. */
+  :root { color-scheme: dark; --navy: #050a2d; --paper: #f5f1ea; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--navy); overflow: hidden; }
+
+  .view { position: fixed; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+  .view.on { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s; }
+
+  /* 1440 × 900 screens, scaled to fit the window */
+  .stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform-origin: 0 0; }
+  .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* first screen: wall colour, window glow, live shadows, then the Figma text layer */
+  #v-home { background:
+      radial-gradient(60% 55% at 36% 43%, rgba(146, 84, 52, .14), transparent 70%),
+      radial-gradient(65% 60% at 27% 75%, rgba(232, 172, 84, .06), transparent 70%),
+      radial-gradient(75% 70% at 72% 30%, rgba(208, 112, 78, .06), transparent 72%), var(--navy); }
+  #light { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(5px); pointer-events: none; }
+
+  /* case studies: one long page made of stacked strips */
+  .case { background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
+  .page { position: relative; width: 100%; }
+  .page img { display: block; width: 100%; height: auto; }
+  .case .sig { position: fixed; z-index: 3; left: calc(72 / 1440 * 100vw); top: calc(72 / 1440 * 100vw); width: calc(36 / 1440 * 100vw); height: calc(93 / 1440 * 100vw);
+         background: #05092d; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat;
+         opacity: .5; transition: opacity .25s, transform .25s; }
+  /* signature as in Figma: 50 % ink, fixed while scrolling; full strength on hover */
+  .case .sig:hover, .case .sig:focus-visible { opacity: 1; }
+  /* hidden while scrolling down the case study, back when scrolling up or near the top */
+  .case .sig.away { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .case .sig.away { transform: none; } }
+  /* hides the copy of the signature that is baked into the exported case study image */
+  .sig-mask { position: absolute; background: var(--paper); pointer-events: none; }
+
+  .hot { position: absolute; display: block; cursor: pointer; border-radius: 999px; }
+  .hot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .case .hot:focus-visible { outline-color: var(--navy); }
+  /* intro: the e-mail copies the address on click */
+  .copy { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+  .contact { position: absolute; right: 72px; top: 99px; display: flex; gap: 28px; }
+  .contact a, .contact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
+           font: 400 16px/20px "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
+  .contact a:hover, .contact button:hover { color: #fff; }
+  .contact :focus-visible, .copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  .toast { position: absolute; right: 72px; top: 146px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--navy);
+           font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: none; }
+  /* carousels on top of the case study images (designed at 1440 px, scaled with the page) */
+  .car { position: absolute; width: var(--w, 1140px); transform-origin: 0 0; background: var(--paper); color: #05092d;
+         font: 400 16px/24px "Instrument Sans", system-ui, sans-serif; }
+  .car-vp { position: relative; overflow: hidden; border-radius: 8px; touch-action: pan-y; }
+  .car-track { display: flex; gap: 40px; transition: transform .45s cubic-bezier(.3,.7,.2,1); }
+  .car-track img { flex: 0 0 var(--w, 1140px); width: var(--w, 1140px); display: block; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
+  /* the padding covers the caption that is baked into the exported image underneath */
+  .car-row { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; }
+  .car-cap { width: 850px; display: flex; flex-direction: column; gap: 4px; }
+  .car-title { font-weight: 500; white-space: pre; }
+  .car-text { color: rgba(5, 9, 45, .78); }
+  .car-ctrl { display: flex; align-items: center; gap: 24px; }
+  .car-dots { display: flex; gap: 6px; align-items: center; }
+  .car-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(5, 9, 45, .18); cursor: pointer; transition: width .3s, background .3s; }
+  .car-dots button[aria-current="true"] { width: 20px; background: #2600ff; }
+  .car-arrows { display: flex; gap: 8px; }
+  .car-arrows button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid transparent; background: #05092d; color: #fff;
+         font: 500 18px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .car-arrows button:disabled { background: transparent; border-color: rgba(5, 9, 45, .2); color: rgba(5, 9, 45, .3); cursor: default; }
+  .car button:focus-visible { outline: 2px solid #2600ff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .view, .view.on { transition: none; } }
+  /* ---------- phones: only the intro animation and a short note to open the portfolio on a laptop ---------- */
+  .mhome { display: none; }
+  @media (max-width: 760px) {
+    #v-home .stage { display: none; }
+    .mhome { display: flex; flex-direction: column; justify-content: flex-start; position: absolute; inset: 0; z-index: 1;
+             padding: max(28px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+             color: #fff; font: 400 16px/24px "Instrument Sans", system-ui, sans-serif; }
+    .mhome .msig { width: 28px; height: 72px; background: #fff; opacity: .5;
+           -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat; }
+    .mhome .eyebrow { margin: 0 0 14px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.7); }
+    .mhome h1 { margin: 0; font-weight: 500; font-size: min(40px, 8vw); line-height: 1.143; letter-spacing: -.01em; }
+    .mhome h1 span { display: block; white-space: nowrap; }
+    .mhome mark { display: inline-block; margin: 2px -10px 2px; padding: 0 10px 2px; background: #2600ff; color: #fff; }
+    .mhome .lead { margin: 20px 0 0; max-width: 30ch; color: rgba(255,255,255,.78); }
+    .mhome .copy-block { margin-top: auto; }
+    .mhome .mcontact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin: 56px 0 0; position: relative; }
+    .mhome .mcontact a, .mhome .mcontact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
+           font: 400 16px/20px "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
+    .mhome .mcontact a:active, .mhome .mcontact button:active { color: #fff; }
+    .mhome .mtoast { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #05092d;
+           font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+    .mhome .mtoast.on { opacity: 1; transform: none; }
+    /* the text arrives after the light, like on desktop */
+    .mhome > * { opacity: 0; transform: translateY(10px); animation: mrise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .mhome .msig { animation: msig .9s .4s cubic-bezier(.2,.7,.2,1) forwards; }
+    .mhome .copy-block > * { opacity: 0; transform: translateY(12px); animation: mrise 1s cubic-bezier(.2,.7,.2,1) forwards; }
+    .mhome .copy-block { opacity: 1; transform: none; animation: none; }
+    .mhome .eyebrow { animation-delay: .9s; } .mhome h1 { animation-delay: 1.1s; } .mhome .lead { animation-delay: 1.4s; } .mhome .mcontact { animation-delay: 1.6s; }
+    @media (prefers-reduced-motion: reduce) { .mhome > *, .mhome .copy-block > * { animation: none; opacity: 1; transform: none; } .mhome .msig { animation: none; opacity: .5; transform: none; } }
+  }
+  @keyframes mrise { to { opacity: 1; transform: none; } }
+  /* desktop intro: the text layer is cut into pieces that rise in one after another, like on phones */
+  .reveal { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transform: translateY(10px);
+            animation: mrise .9s cubic-bezier(.2,.7,.2,1) forwards; pointer-events: none; }
+  .contact { opacity: 0; transform: translateY(10px); animation: mrise .9s 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
+  @media (prefers-reduced-motion: reduce) { .reveal, .contact { animation: none; opacity: 1; transform: none; } }
+
+  @keyframes msig { to { opacity: .5; transform: none; } }
+</style>
+
+<section class="view on" id="v-home" aria-label="Intro">
+  <canvas id="light" aria-hidden="true"></canvas>
+  <div class="stage"><img src="img/home-layer.png" alt="Hi, I’m Amela — Senior Product Designer. 9+ years in B2B and B2C product design, driven by user insights."></div>
+  <div class="mhome" aria-label="Portfolio note for phones">
+    <span class="msig" aria-hidden="true"></span>
+    <div class="copy-block">
+      <p class="eyebrow">Hi, I’m Amela — Senior Product Designer</p>
+      <h1><span>9+ years in B2B and B2C</span><span>product design,</span><span><mark>driven by user insights</mark></span></h1>
+      <p class="lead">This portfolio is designed for desktop. Switch to a larger screen to explore my work.</p>
+    </div>
+    <div class="mcontact">
+        <a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" class="mmail" title="Copy email" aria-label="Copy email address amela.sporis@gmail.com">amela.sporis@gmail.com</button>
+        <div class="mtoast" role="status">Email copied</div>
+      </div>
+  </div>
+</section>
+<section class="view" id="v-wm" aria-label="Massif"><div class="stage"><img src="img/work-massif.jpg" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></section>
+<section class="view" id="v-wy" aria-label="YAY"><div class="stage"><img src="img/work-yay.jpg" alt="YAY: a digital gift card platform connecting people and businesses."></div></section>
+<section class="view" id="v-wh" aria-label="Heima"><div class="stage"><img src="img/work-heima.jpg" alt="Heima: a family app for household management."></div></section>
+<section class="view case" id="v-cm" aria-label="Massif case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
+<section class="view case" id="v-cy" aria-label="YAY case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
+<section class="view case" id="v-ch" aria-label="Heima case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
+
+<script>
+/* Clickable areas and links, read from the Figma prototype (x, y, w, h in Figma pixels). */
+const SCREENS = {
+  home: { hs: [['wm', 82, 778, 226, 50, 'See selected work'], ['home', 72, 72, 36, 93, 'Home']] },
+  wm: { hs: [['cm', 606, 573, 229, 50, 'See project details'], ['wy', 745, 784, 42, 40, 'YAY'], ['wh', 795, 784, 60, 40, 'Heima'], ['home', 72, 72, 36, 93, 'Home']] },
+  wy: { hs: [['cy', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wh', 796, 784, 60, 40, 'Heima'], ['home', 72, 72, 36, 93, 'Home']] },
+  wh: { hs: [['ch', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wy', 746, 784, 42, 40, 'YAY'], ['home', 72, 72, 36, 93, 'Home']] },
+  /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
+  cm: { h: 17582 / 1.5, strips: 6, hs: [['cy', 150, 11548, 250, 50, 'View YAY! case study'], ['wm', 416, 11547, 179, 52, 'Back to all work']] },
+  cy: { h: 21284 / 1.5, strips: 8, hs: [['ch', 150, 14018, 266, 50, 'View Heima case study'], ['wm', 432, 14017, 179, 52, 'Back to all work']] },
+  ch: { h: 9614 / 1.5, strips: 4, hs: [['cm', 150, 6238, 267, 50, 'View Massif case study'], ['wm', 433, 6237, 179, 52, 'Back to all work']] }
+};
+const FILES = { cm: 'massif', cy: 'yay', ch: 'heima' };
+
+const hot = ([to, x, y, w, h, label], box) => {
+  const a = document.createElement('a');
+  a.className = 'hot'; a.href = '#' + to; a.setAttribute('aria-label', label);
+  if (box) Object.assign(a.style, { left: x / 1440 * 100 + '%', top: y / box * 100 + '%', width: w / 1440 * 100 + '%', height: h / box * 100 + '%' });
+  else Object.assign(a.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  return a;
+};
+for (const [k, s] of Object.entries(SCREENS)) {
+  const view = document.getElementById('v-' + k);
+  if (s.strips) {
+    const page = view.querySelector('.page');
+    for (let i = 0; i < s.strips; i++) {
+      const img = document.createElement('img');
+      img.src = `img/${FILES[k]}-${i}.jpg`; img.alt = '';
+      img.width = 2160; img.height = 3000;
+      if (i === s.strips - 1) img.style.marginTop = ((s.h * 1.5 - 3001) - 3000 * i) / 2160 * 100 + '%';
+      if (i > 1) img.loading = 'lazy';
+      img.decoding = 'async';
+      page.appendChild(img);
+    }
+    s.hs.forEach(h => page.appendChild(hot(h, s.h)));
+    const m = document.createElement('div'); m.className = 'sig-mask';
+    Object.assign(m.style, { left: 68 / 1440 * 100 + '%', top: 68 / s.h * 100 + '%', width: 46 / 1440 * 100 + '%', height: 102 / s.h * 100 + '%' });
+    page.appendChild(m);
+  } else {
+    const stage = view.querySelector('.stage');
+    s.hs.forEach(h => stage.appendChild(hot(h)));
+  }
+}
+
+/* Massif carousels: slides exported from the Figma components, copy from the "Copy — Massif carousels" frame.
+   y = top of the carousel in the Figma frame, h = visible height, row = top of the caption row. */
+const CAROUSELS = { cm: [
+  { y: 2935, h: 673, row: 3648, slides: [
+    ['nav-1', 'All projects', 'Projects sit at the top of the primary sidebar, as the centre of users’ work.'],
+    ['nav-2', 'Project page', 'Tabs organise everything about a project: locations, tasks, key dates, files and details.'],
+    ['nav-3', 'Project folder', 'Breadcrumbs show where you are inside a project, replacing a secondary sidebar.'],
+    ['nav-4', 'Location database', 'The database keeps a secondary sidebar for its more complex folder structure.'] ] },
+  { y: 3873, h: 673, row: 4566, slides: [
+    ['browse-1', 'Grid view', 'Scan all photos and videos of a location at once, with its details in the sidebar.'],
+    ['browse-2', 'List view', 'Larger media for reviewing a location media closely before shortlisting it.'] ] },
+  { y: 4791, h: 673, row: 5484, slides: [
+    ['search-1', 'Starting a search', 'Recent searches and AI suggestions help users describe a scene, not just type a name.'],
+    ['search-2', 'Instant results', 'Results are grouped into locations, media, projects, documents and folders.'],
+    ['search-3', 'Search by image', 'Ability to drop a reference photo to find visually similar locations.'],
+    ['search-4', 'Search results', 'A full results page with tabs and filters for deeper browsing.'] ] }
+],
+cy: [
+  { y: 4958.18, h: 673, row: 5651.18, slides: [
+    ['yw1-1', 'Choosing a path', 'New users choose whether they want to buy gift cards or accept them as a merchant.'],
+    ['yw1-2', 'Merchant onboarding', 'A step-by-step setup guides merchants through their company profile setup, billing and verification.'],
+    ['yw1-3', 'Reports', 'Merchants track revenue and transactions over time and export them as CSV.'],
+    ['yw1-4', 'Order details', 'Businesses track each gift card order, see who has accepted it and resend or reassign gifts.'] ] },
+  { y: 6463.94, h: 673, row: 7156.94, slides: [
+    ['yw2-1', 'Team manager dashboard', 'Team managers see their team’s YAY balance, add funds and follow recent orders.'],
+    ['yw2-2', 'Low balance alerts', 'Team managers set a trigger amount and get an email before their balance runs low.'],
+    ['yw2-3', 'Order details', 'Each order provides an overview of the purchase and its recipients, allowing managers to track gift card statuses, resend or reassign gifts, and add recipients in bulk.'],
+    ['yw2-4', 'Requesting funds', 'Senders request funds, and pending requests stay visible on their home screen until they are confirmed.'] ] },
+  { y: 7381.94, h: 670, w: 1137, row: 8071.94, slides: [
+    ['ytp-1', 'Template library', 'HR teams choose from ready-made templates for birthdays, work anniversaries and achievements.'],
+    ['ytp-2', 'Creating a template', 'Teams personalise the message, gift wrapping, media and background, then save it for reuse.'] ] }
+] };
+const carousels = [];
+for (const [k, list] of Object.entries(CAROUSELS)) {
+  const page = document.querySelector('#v-' + k + ' .page');
+  const H = SCREENS[k].h;
+  list.forEach((c, ci) => {
+    const n = c.slides.length, pad = i => String(i + 1).padStart(2, '0');
+    const el = document.createElement('div');
+    el.className = 'car'; el.setAttribute('role', 'region'); el.setAttribute('aria-roledescription', 'carousel');
+    el.setAttribute('aria-label', c.slides.map(s => s[1]).join(', '));
+    const W = c.w || 1140;
+    Object.assign(el.style, { left: 150 / 1440 * 100 + '%', top: c.y / H * 100 + '%' }); el.style.setProperty('--w', W + 'px');
+    el.innerHTML = `
+      <div class="car-vp" style="height:${c.h}px"><div class="car-track">${c.slides.map((s, i) =>
+        `<img src="img/car/${s[0]}.jpg" alt="${s[1]}" width="${W}" height="${c.h}" loading="lazy" decoding="async"${i ? ' aria-hidden="true"' : ''}>`).join('')}</div></div>
+      <div class="car-row" style="margin-top:${c.row - c.y - c.h}px">
+        <div class="car-cap" aria-live="polite"><div class="car-title"></div><div class="car-text"></div></div>
+        <div class="car-ctrl">
+          <div class="car-dots">${c.slides.map((s, i) => `<button type="button" aria-label="Show ${s[1]}"></button>`).join('')}</div>
+          <div class="car-arrows"><button type="button" class="prev" aria-label="Previous screen">←</button><button type="button" class="next" aria-label="Next screen">→</button></div>
+        </div>
+      </div>`;
+    page.appendChild(el);
+    const track = el.querySelector('.car-track'), imgs = [...track.children], dots = [...el.querySelectorAll('.car-dots button')];
+    const prev = el.querySelector('.prev'), next = el.querySelector('.next');
+    let cur = 0;
+    const go = i => {
+      cur = Math.max(0, Math.min(n - 1, i));
+      track.style.transform = `translateX(${-cur * (W + 40)}px)`;
+      el.querySelector('.car-title').textContent = c.slides[cur][1];
+      el.querySelector('.car-text').textContent = c.slides[cur][2];
+      dots.forEach((d, j) => d.setAttribute('aria-current', j === cur));
+      imgs.forEach((im, j) => j === cur ? im.removeAttribute('aria-hidden') : im.setAttribute('aria-hidden', 'true'));
+      prev.disabled = cur === 0; next.disabled = cur === n - 1;
+    };
+    prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+    dots.forEach((d, j) => d.onclick = () => go(j));
+    el.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+    /* swipe on touch screens */
+    let sx = null;
+    const vp = el.querySelector('.car-vp');
+    vp.addEventListener('pointerdown', e => { sx = e.clientX; });
+    vp.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+    go(0);
+    carousels.push(el);
+  });
+}
+const scaleCarousels = () => carousels.forEach(el => el.style.transform = `scale(${el.parentElement.clientWidth / 1440})`);
+addEventListener('resize', scaleCarousels);
+
+
+/* desktop intro: split the exported text layer into parts (Figma coordinates) and reveal them in sequence */
+{
+  const stage = document.querySelector('#v-home .stage'), layer = stage.querySelector('img');
+  const parts = [ // [top, bottom, left, right, delay]
+    [60, 180, 60, 130, .4],      // signature
+    [480, 516, 60, 600, .9],     // eyebrow
+    [528, 598, 60, 1200, 1.1],   // headline line 1
+    [598, 660, 60, 1200, 1.25],  // headline line 2
+    [660, 732, 60, 1200, 1.4],   // highlighted line
+    [770, 836, 60, 330, 1.6]     // See selected work
+  ];
+  parts.forEach(([t, b, l, r, d]) => {
+    const im = layer.cloneNode(); im.removeAttribute('alt'); im.setAttribute('aria-hidden', 'true'); im.className = 'reveal';
+    im.style.clipPath = `inset(${t}px ${1440 - r}px ${900 - b}px ${l}px)`; im.style.animationDelay = d + 's';
+    stage.insertBefore(im, layer);
+  });
+  layer.style.opacity = 0; // keeps its alt text for screen readers; the pieces show the text
+}
+
+/* intro: copy the e-mail address (falls back to opening the mail app) */
+{
+  const EMAIL = 'amela.sporis@gmail.com';
+  const stage = document.querySelector('#v-home .stage');
+  const toast = Object.assign(document.createElement('div'), { className: 'toast', textContent: 'Email copied' });
+  toast.setAttribute('role', 'status');
+  stage.appendChild(toast);
+  let timer;
+  const copy = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(EMAIL); ok = true; } catch {}
+    if (!ok) { /* older route, works where the clipboard API is blocked (e.g. inside frames) */
+      const ta = Object.assign(document.createElement('textarea'), { value: EMAIL });
+      ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+    if (!ok) { location.href = 'mailto:' + EMAIL; return; }
+    toast.classList.add('on'); clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('on'), 1800);
+  };
+  const mtoast = document.querySelector('.mtoast'); let mtimer;
+  document.querySelector('.mmail').addEventListener('click', async () => {
+    toast.classList.remove('on'); await copy(); clearTimeout(timer); toast.classList.remove('on');
+    mtoast.classList.add('on'); clearTimeout(mtimer); mtimer = setTimeout(() => mtoast.classList.remove('on'), 1800);
+  });
+  const row = document.createElement('div');
+  row.className = 'contact';
+  row.innerHTML = '<a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn ↗</a>'
+    + `<button type="button" title="Copy email" aria-label="Copy email address ${EMAIL}">${EMAIL}</button>`;
+  row.querySelector('button').addEventListener('click', copy);
+  stage.appendChild(row);
+}
+
+/* fit 1440 × 900 screens to the window */
+function fit() {
+  const k = Math.min(innerWidth / 1440, innerHeight / 900);
+  document.querySelectorAll('.stage').forEach(st => st.style.transform = `scale(${k}) translate(-50%, -50%)`);
+}
+addEventListener('resize', fit); fit();
+
+/* router */
+let current = null;
+function show() {
+  let k = (location.hash || '#home').slice(1);
+  if (!SCREENS[k]) k = 'home';
+  if (matchMedia('(max-width: 760px)').matches) k = 'home';
+  if (k === current) return;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + k));
+  const v = document.getElementById('v-' + k);
+  if (v.classList.contains('case')) { v.scrollTop = 0; scaleCarousels(); }
+  light.setActive(k === 'home');
+  current = k;
+}
+addEventListener('hashchange', show);
+matchMedia('(max-width: 760px)').addEventListener('change', () => { current = null; show(); });
+
+/* signature: show only when scrolling up (or within the first 120 px) */
+document.querySelectorAll('.case').forEach(view => {
+  const sig = view.querySelector('.sig');
+  let last = 0;
+  view.addEventListener('scroll', () => {
+    const y = view.scrollTop;
+    if (y < 120) sig.classList.remove('away');
+    else if (y > last + 4) sig.classList.add('away');
+    else if (y < last - 4) sig.classList.remove('away');
+    last = y;
+  }, { passive: true });
+  sig.addEventListener('focus', () => sig.classList.remove('away'));
+});
+
+/* sunflower shadows — first screen only */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const light = (() => {
+  const canvas = document.getElementById('light'), ctx = canvas.getContext('2d');
+  const SCALE = 0.6, SPEED = 0.6, TAU = Math.PI * 2;
+  let W = 0, H = 0, plants = [], active = true, t = 0, last = performance.now(), born = last;
+  const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const between = (r, a, b) => a + r() * (b - a);
+  const wind = time => { const gust = Math.pow(Math.max(0, Math.sin(time * .13 + .6)), 4) * Math.sin(time * 2.1); return .5 * Math.sin(time * .37) + .28 * Math.sin(time * .83 + 1.1) + .12 * Math.sin(time * 1.9 + .4) + .45 * gust; };
+  function leafOutline(r) {
+    const pts = [], n = 28, w = between(r, .34, .44), fold = between(r, .8, 1);
+    for (const side of [1, -1]) { const row = [];
+      for (let i = 0; i <= n; i++) { const s = i / n, env = Math.sin(Math.PI * Math.pow(s, .62)) * (1 - .28 * s); const tooth = s > .12 && s < .94 ? (i % 2 ? .05 : -.03) + (r() - .5) * .06 : 0; row.push([s - .22 * Math.pow(1 - s, 2) * env, side * w * env * (1 + tooth) * (side < 0 ? fold : 1)]); }
+      pts.push(...(side > 0 ? row : row.reverse())); }
+    return pts;
+  }
+  function headShape(r, R) {
+    const petals = [];
+    const layer = (n, offset, scale) => { for (let i = 0; i < n; i++) { const stub = r() < .08; petals.push({ a: (i + offset) / n * TAU + (r() - .5) * .16, len: R * scale * (stub ? between(r, .25, .4) : between(r, .45, .8)), w: R * between(r, .16, .26), bend: (r() - .5) * .45, f: between(r, 1.2, 3.4), ph: r() * TAU }); } };
+    layer(13, .5, .85); layer(between(r, 18, 23) | 0, 0, 1);
+    return { R, petals, disk: Array.from({ length: 30 }, () => 1 + (r() - .5) * .09) };
+  }
+  function build() {
+    const r = rng(11), portrait = H > W * 1.15, u = portrait ? Math.min(H * .85, W * 2.2) : Math.min(W, H); plants = [];
+    for (const sp of (portrait ? [{ x: .18, segs: 22, nod: .02, R: .13, face: .7 }, { x: .52, segs: 19, nod: .05, R: .12, face: .5 }, { x: .86, segs: 23, nod: .03, R: .14, face: .62 }] : [{ x: .30, segs: 20, nod: .01, R: .15, face: .8 }, { x: .49, segs: 18, nod: .05, R: .13, face: .5 }, { x: .67, segs: 22, nod: .025, R: .16, face: .68 }, { x: .86, segs: 16, nod: .08, R: .12, face: .42 }])) {
+      const len = u * between(r, .034, .041), side = r() < .5 ? -1 : 1, leaves = [];
+      for (let s = 4; s < sp.segs - 4; s += 3 + Math.floor(r() * 2)) leaves.push({ seg: s, side: leaves.length % 2 ? 1 : -1, size: u * between(r, .13, .17) * (1 - .3 * s / sp.segs), petiole: u * between(r, .035, .055), spread: between(r, .95, 1.25), droop: between(r, .7, 1.3), outline: leafOutline(r), f: between(r, 1.1, 2.8), amp: between(r, .06, .16), ph: r() * TAU });
+      plants.push({ x: W * (sp.x + (r() - .5) * .04), y: H * 1.04, angle: -Math.PI / 2 + (r() - .5) * .3, curl: (r() - .5) * .012, nod: sp.nod * side, segs: sp.segs, len, base: u * between(r, .016, .02), tip: u * .008, flex: between(r, .6, 1.3), stiff: between(r, 1.6, 4.5), phase: r() * TAU, bend: 0, vel: 0, hb: 0, hv: 0, head: headShape(r, u * sp.R), face: sp.face, leaves });
+    }
+  }
+  function resize() { W = Math.round(innerWidth * SCALE); H = Math.round(innerHeight * SCALE); canvas.width = W; canvas.height = H; build(); draw(); }
+  function windowLight(breath) {
+    const portrait = H > W * 1.15, ox = W * (portrait ? .06 : .16), oy = H * (portrait ? .03 : .04), pw = W * (portrait ? .42 : .36), ph = H * .44, gap = Math.min(W, H) * .025, skew = W * (portrait ? .08 : .12);
+    const g = ctx.createLinearGradient(ox, oy, ox + pw * 2, oy + ph * 2);
+    g.addColorStop(0, `rgba(255, 192, 110, ${.24 * breath})`); g.addColorStop(1, `rgba(246, 160, 100, ${.18 * breath})`);
+    ctx.fillStyle = g;
+    for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) {
+      const x = ox + cx * (pw + gap), y = oy + cy * (ph + gap), sk = skew * (cy * (ph + gap)) / (ph * 2);
+      ctx.beginPath(); ctx.moveTo(x + sk, y); ctx.lineTo(x + pw + sk, y); ctx.lineTo(x + pw + sk + skew / 2, y + ph); ctx.lineTo(x + sk + skew / 2, y + ph); ctx.closePath(); ctx.fill();
+    }
+  }
+  function smoothShape(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); ctx.closePath(); ctx.fill(); }
+  function sunflowerLeaf(x, y, a, l) {
+    const px = x + Math.cos(a) * l.petiole, py = y + Math.sin(a) * l.petiole;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(a - .2 * l.side) * l.petiole * .6, y + Math.sin(a - .2 * l.side) * l.petiole * .6, px, py); ctx.lineWidth = l.size * .05; ctx.stroke();
+    ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.scale(l.size, l.size); smoothShape(l.outline); ctx.restore();
+  }
+  function sunflowerHead(x, y, a, h, face) {
+    const { R, petals, disk } = h;
+    ctx.save(); ctx.translate(x + Math.cos(a) * R * .25 * face, y + Math.sin(a) * R * .25 * face); ctx.rotate(a + Math.PI / 2); ctx.scale(1, face);
+    const rd = R * .48;
+    for (const p of petals) {
+      ctx.save(); ctx.rotate(p.a + Math.sin(t * p.f + p.ph) * .035);
+      const tipX = rd + p.len, tipY = p.bend * p.len * .45;
+      ctx.beginPath(); ctx.moveTo(rd * .8, -p.w * .5); ctx.quadraticCurveTo(rd + p.len * .4, -p.w * 1.15 + p.bend * p.len * .25, tipX, tipY); ctx.quadraticCurveTo(rd + p.len * .45, p.w + p.bend * p.len * .25, rd * .8, p.w * .5); ctx.fill(); ctx.restore();
+    }
+    smoothShape(disk.map((k, i) => [Math.cos(i / disk.length * TAU) * rd * k, Math.sin(i / disk.length * TAU) * rd * k]));
+    ctx.restore();
+  }
+  function stepSim(dt) {
+    for (const p of plants) {
+      const target = wind(t - (p.x / W) * 2.2 + p.phase * .05) * p.flex, k = p.stiff, c = Math.sqrt(k) * .5;
+      p.vel += (k * (target - p.bend) - c * p.vel) * dt; p.bend += p.vel * dt;
+      const hk = k * 2.2; p.hv += (hk * (p.bend - p.hb) - Math.sqrt(hk) * .4 * p.hv) * dt; p.hb += p.hv * dt;
+    }
+  }
+  function draw() {
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+    const arrive = Math.min(1, (performance.now() - born) / 1800);
+    windowLight((.86 + .08 * Math.sin(t * .21) + .06 * Math.sin(t * .53 + 1)) * (1 - Math.pow(1 - arrive, 3)));
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = ctx.strokeStyle = 'rgba(0, 0, 0, .84)'; ctx.lineCap = 'round';
+    for (const p of plants) {
+      let x = p.x, y = p.y, a = p.angle; const pts = [[x, y, a]];
+      for (let s = 0; s < p.segs; s++) { const top = Math.max(0, s - p.segs + 6); a += p.curl + p.nod * top + p.bend * .035 * (s + 1) / p.segs * 2 + .006 * Math.sin(t * (1.3 + p.stiff * .2) + p.phase + s * .7); x += Math.cos(a) * p.len; y += Math.sin(a) * p.len; pts.push([x, y, a]); }
+      const left = [], right = [];
+      pts.forEach(([px, py, pa], i) => { const w = (p.base + (p.tip - p.base) * i / p.segs) / 2; left.push([px + Math.cos(pa - Math.PI / 2) * w, py + Math.sin(pa - Math.PI / 2) * w]); right.push([px + Math.cos(pa + Math.PI / 2) * w, py + Math.sin(pa + Math.PI / 2) * w]); });
+      ctx.beginPath(); [...left, ...right.reverse()].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.fill();
+      for (const l of p.leaves) { const [lx, ly, la] = pts[l.seg]; sunflowerLeaf(lx, ly, la + l.side * (l.spread + l.droop * .85) + Math.sin(t * l.f + l.ph) * l.amp + p.hb * .12, l); }
+      sunflowerHead(x, y, a + (p.hb - p.bend) * .25, p.head, p.face);
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000) * SPEED; last = now;
+    if (active && !document.hidden) { if (!reduce) { t += dt; stepSim(dt / 2); stepSim(dt / 2); } draw(); }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', resize); resize();
+  if (reduce) born = performance.now() - 2000;
+  requestAnimationFrame(frame);
+  return { setActive(v) { active = v; canvas.style.opacity = v ? 1 : 0; } };
+})();
+
+show();
+</script>
