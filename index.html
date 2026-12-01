@@ -30,9 +30,9 @@
 
 
   /* project intros: the photo fills the whole window; the text layer stays centred like the Figma frame */
-  #v-wm { background: var(--navy) url("img/work-massif-bg.jpg?v=8") center / cover no-repeat; }
-  #v-wy { background: var(--navy) url("img/work-yay-bg.jpg?v=8") center / cover no-repeat; }
-  #v-wh { background: var(--navy) url("img/work-heima-bg.jpg?v=8") center / cover no-repeat; }
+  #v-wm { background: var(--navy) url("img/work-massif-bg.jpg?v=9") center / cover no-repeat; }
+  #v-wy { background: var(--navy) url("img/work-yay-bg.jpg?v=9") center / cover no-repeat; }
+  #v-wh { background: var(--navy) url("img/work-heima-bg.jpg?v=9") center / cover no-repeat; }
 
   /* intro + project screens: signature fixed top-left with the same margins as on case studies */
   .fsig { position: fixed; z-index: 3; left: 72px; top: 72px; width: 36px; height: 93px;
@@ -136,7 +136,7 @@
 
 <section class="view on" id="v-home" aria-label="Intro"><a class="fsig" href="#home" aria-label="Home"></a>
   <canvas id="light" aria-hidden="true"></canvas>
-  <div class="stage"><img src="img/home-layer.png?v=8" alt="Hi, I’m Amela — Senior Product Designer. 9+ years in B2B and B2C product design, driven by user insights."></div>
+  <div class="stage"><img src="img/home-layer.png?v=9" alt="Hi, I’m Amela — Senior Product Designer. 9+ years in B2B and B2C product design, driven by user insights."></div>
   <div class="mhome" aria-label="Portfolio note for phones">
     <span class="msig" aria-hidden="true"></span>
     <div class="copy-block">
@@ -151,9 +151,9 @@
       </div>
   </div>
 </section>
-<section class="view" id="v-wm" aria-label="Massif"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-massif-fg.png?v=8" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></section>
-<section class="view" id="v-wy" aria-label="YAY"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-yay-fg.png?v=8" alt="YAY: a digital gift card platform connecting people and businesses."></div></section>
-<section class="view" id="v-wh" aria-label="Heima"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-heima-fg.png?v=8" alt="Heima: a family app for household management."></div></section>
+<section class="view" id="v-wm" aria-label="Massif"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-massif-fg.png?v=9" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></section>
+<section class="view" id="v-wy" aria-label="YAY"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-yay-fg.png?v=9" alt="YAY: a digital gift card platform connecting people and businesses."></div></section>
+<section class="view" id="v-wh" aria-label="Heima"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-heima-fg.png?v=9" alt="Heima: a family app for household management."></div></section>
 <section class="view case" id="v-cm" aria-label="Massif case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
 <section class="view case" id="v-cy" aria-label="YAY case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
 <section class="view case" id="v-ch" aria-label="Heima case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
@@ -166,9 +166,9 @@ const SCREENS = {
   wy: { hs: [['cy', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wh', 796, 784, 60, 40, 'Heima']] },
   wh: { hs: [['ch', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wy', 746, 784, 42, 40, 'YAY']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
-  cm: { h: 16177 / 1.5, strips: 6, hs: [['cy', 220, 10611, 250, 50, 'View YAY! case study'], ['wm', 486, 10610, 179, 52, 'Back to all work']] },
-  cy: { h: 19620 / 1.5, strips: 7, hs: [['ch', 220, 12908, 266, 50, 'View Heima case study'], ['wm', 502, 12907, 179, 52, 'Back to all work']] },
-  ch: { h: 9325 / 1.5, strips: 4, hs: [['cm', 220, 6043, 267, 50, 'View Massif case study'], ['wm', 503, 6042, 179, 52, 'Back to all work']] }
+  cm: { h: 16096 / 1.5, strips: 6, hs: [['cy', 220, 10559, 250, 50, 'View YAY! case study'], ['wm', 486, 10558, 179, 52, 'Back to all work']] },
+  cy: { h: 19542 / 1.5, strips: 7, hs: [['ch', 220, 12856, 266, 50, 'View Heima case study'], ['wm', 502, 12855, 179, 52, 'Back to all work']] },
+  ch: { h: 9244 / 1.5, strips: 4, hs: [['cm', 220, 5991, 267, 50, 'View Massif case study'], ['wm', 503, 5990, 179, 52, 'Back to all work']] }
 };
 const FILES = { cm: 'massif', cy: 'yay', ch: 'heima' };
 
@@ -185,7 +185,7 @@ for (const [k, s] of Object.entries(SCREENS)) {
     const page = view.querySelector('.page');
     for (let i = 0; i < s.strips; i++) {
       const img = document.createElement('img');
-      img.src = `img/${FILES[k]}-${i}.jpg?v=8`; img.alt = '';
+      img.src = `img/${FILES[k]}-${i}.jpg?v=9`; img.alt = '';
       img.width = 2160; img.height = 3000;
       if (i === s.strips - 1) img.style.marginTop = ((s.h * 1.5 - 3001) - 3000 * i) / 2160 * 100 + '%';
       if (i > 1) img.loading = 'lazy';
@@ -205,32 +205,32 @@ for (const [k, s] of Object.entries(SCREENS)) {
 /* Massif carousels: slides exported from the Figma components, copy from the "Copy — Massif carousels" frame.
    y = top of the carousel in the Figma frame, h = visible height, row = top of the caption row. */
 const CAROUSELS = { cm: [
-  { y: 2734.89, h: 590, w: 1000, row: 3344.89, slides: [
+  { y: 2682.89, h: 590, w: 1000, row: 3292.89, slides: [
     ['nav-1', 'All projects', 'Projects sit at the top of the primary sidebar, as the centre of users’ work.'],
     ['nav-2', 'Project page', 'Tabs organise everything about a project: locations, tasks, key dates, files and details.'],
     ['nav-3', 'Project folder', 'Breadcrumbs show where you are inside a project, replacing a secondary sidebar.'],
     ['nav-4', 'Location database', 'The database keeps a secondary sidebar for its more complex folder structure.'] ] },
-  { y: 3569.89, h: 590, w: 1000, row: 4179.89, slides: [
+  { y: 3517.89, h: 590, w: 1000, row: 4127.89, slides: [
     ['browse-1', 'Grid view', 'Scan all photos and videos of a location at once, with its details in the sidebar.'],
     ['browse-2', 'List view', 'Larger media for reviewing a location media closely before shortlisting it.'] ] },
-  { y: 4404.89, h: 590, w: 1000, row: 5014.89, slides: [
+  { y: 4352.89, h: 590, w: 1000, row: 4962.89, slides: [
     ['search-1', 'Starting a search', 'Recent searches and AI suggestions help users describe a scene, not just type a name.'],
     ['search-2', 'Instant results', 'Results are grouped into locations, media, projects, documents and folders.'],
     ['search-3', 'Search by image', 'Ability to drop a reference photo to find visually similar locations.'],
     ['search-4', 'Search results', 'A full results page with tabs and filters for deeper browsing.'] ] }
 ],
 cy: [
-  { y: 4587.93, h: 590, w: 1000, row: 5197.93, slides: [
+  { y: 4535.93, h: 590, w: 1000, row: 5145.93, slides: [
     ['yw1-1', 'Choosing a path', 'New users choose whether they want to buy gift cards or accept them as a merchant.'],
     ['yw1-2', 'Merchant onboarding', 'A step-by-step setup guides merchants through their company profile setup, billing and verification.'],
     ['yw1-3', 'Reports', 'Merchants track revenue and transactions over time and export them as CSV.'],
     ['yw1-4', 'Order details', 'Businesses track each gift card order, see who has accepted it and resend or reassign gifts.'] ] },
-  { y: 5953.86, h: 590, w: 1000, row: 6563.86, slides: [
+  { y: 5901.86, h: 590, w: 1000, row: 6511.86, slides: [
     ['yw2-1', 'Team manager dashboard', 'Team managers see their team’s YAY balance, add funds and follow recent orders.'],
     ['yw2-2', 'Low balance alerts', 'Team managers set a trigger amount and get an email before their balance runs low.'],
     ['yw2-3', 'Order details', 'Each order provides an overview of the purchase and its recipients, allowing managers to track gift card statuses, resend or reassign gifts, and add recipients in bulk.'],
     ['yw2-4', 'Requesting funds', 'Senders request funds, and pending requests stay visible on their home screen until they are confirmed.'] ] },
-  { y: 6844.86, h: 589, w: 1000, row: 7453.86, slides: [
+  { y: 6792.86, h: 589, w: 1000, row: 7401.86, slides: [
     ['ytp-1', 'Template library', 'HR teams choose from ready-made templates for birthdays, work anniversaries and achievements.'],
     ['ytp-2', 'Creating a template', 'Teams personalise the message, gift wrapping, media and background, then save it for reuse.'] ] }
 ] };
@@ -247,7 +247,7 @@ for (const [k, list] of Object.entries(CAROUSELS)) {
     Object.assign(el.style, { left: (1440 - W) / 2 / 1440 * 100 + '%', top: c.y / H * 100 + '%' }); el.style.setProperty('--w', W + 'px');
     el.innerHTML = `
       <div class="car-vp" style="height:${c.h}px"><div class="car-track">${c.slides.map((s, i) =>
-        `<img src="img/car/${s[0]}.jpg?v=8" alt="${s[1]}" width="${W}" height="${c.h}" loading="lazy" decoding="async"${i ? ' aria-hidden="true"' : ''}>`).join('')}</div></div>
+        `<img src="img/car/${s[0]}.jpg?v=9" alt="${s[1]}" width="${W}" height="${c.h}" loading="lazy" decoding="async"${i ? ' aria-hidden="true"' : ''}>`).join('')}</div></div>
       <div class="car-row" style="margin-top:${c.row - c.y - c.h}px">
         <div class="car-cap" aria-live="polite"><div class="car-title"></div><div class="car-text"></div></div>
         <div class="car-ctrl">
