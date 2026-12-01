@@ -33,6 +33,16 @@
   #v-wm { background: var(--navy) url("img/work-massif-bg.jpg") center / cover no-repeat; }
   #v-wy { background: var(--navy) url("img/work-yay-bg.jpg") center / cover no-repeat; }
   #v-wh { background: var(--navy) url("img/work-heima-bg.jpg") center / cover no-repeat; }
+
+  /* intro + project screens: signature fixed top-left with the same margins as on case studies */
+  .fsig { position: fixed; z-index: 3; left: calc(72 / 1440 * 100vw); top: calc(72 / 1440 * 100vw); width: calc(36 / 1440 * 100vw); height: calc(93 / 1440 * 100vw);
+          background: #fff; opacity: .5; transition: opacity .25s; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat; }
+  .fsig:hover, .fsig:focus-visible { opacity: 1; }
+  .fsig:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #v-home .fsig { opacity: 0; animation: msig .9s .4s cubic-bezier(.2,.7,.2,1) forwards; }
+  #v-home .fsig:hover { opacity: 1; animation: none; }
+  @media (max-width: 760px) { .fsig { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #v-home .fsig { animation: none; opacity: .5; } }
   /* case studies: one long page made of stacked strips */
   .case { background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
   /* case studies: capped width so text and screens don't grow too large on big screens */
@@ -123,7 +133,7 @@
   @keyframes msig { to { opacity: .5; transform: none; } }
 </style>
 
-<section class="view on" id="v-home" aria-label="Intro">
+<section class="view on" id="v-home" aria-label="Intro"><a class="fsig" href="#home" aria-label="Home"></a>
   <canvas id="light" aria-hidden="true"></canvas>
   <div class="stage"><img src="img/home-layer.png" alt="Hi, I’m Amela — Senior Product Designer. 9+ years in B2B and B2C product design, driven by user insights."></div>
   <div class="mhome" aria-label="Portfolio note for phones">
@@ -140,9 +150,9 @@
       </div>
   </div>
 </section>
-<section class="view" id="v-wm" aria-label="Massif"><div class="stage"><img src="img/work-massif-fg.png" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></section>
-<section class="view" id="v-wy" aria-label="YAY"><div class="stage"><img src="img/work-yay-fg.png" alt="YAY: a digital gift card platform connecting people and businesses."></div></section>
-<section class="view" id="v-wh" aria-label="Heima"><div class="stage"><img src="img/work-heima-fg.png" alt="Heima: a family app for household management."></div></section>
+<section class="view" id="v-wm" aria-label="Massif"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-massif-fg.png" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></section>
+<section class="view" id="v-wy" aria-label="YAY"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-yay-fg.png" alt="YAY: a digital gift card platform connecting people and businesses."></div></section>
+<section class="view" id="v-wh" aria-label="Heima"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-heima-fg.png" alt="Heima: a family app for household management."></div></section>
 <section class="view case" id="v-cm" aria-label="Massif case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
 <section class="view case" id="v-cy" aria-label="YAY case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
 <section class="view case" id="v-ch" aria-label="Heima case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
@@ -150,10 +160,10 @@
 <script>
 /* Clickable areas and links, read from the Figma prototype (x, y, w, h in Figma pixels). */
 const SCREENS = {
-  home: { hs: [['wm', 82, 778, 226, 50, 'See selected work'], ['home', 72, 72, 36, 93, 'Home']] },
-  wm: { hs: [['cm', 606, 573, 229, 50, 'See project details'], ['wy', 745, 784, 42, 40, 'YAY'], ['wh', 795, 784, 60, 40, 'Heima'], ['home', 72, 72, 36, 93, 'Home']] },
-  wy: { hs: [['cy', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wh', 796, 784, 60, 40, 'Heima'], ['home', 72, 72, 36, 93, 'Home']] },
-  wh: { hs: [['ch', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wy', 746, 784, 42, 40, 'YAY'], ['home', 72, 72, 36, 93, 'Home']] },
+  home: { hs: [['wm', 82, 778, 226, 50, 'See selected work']] },
+  wm: { hs: [['cm', 606, 573, 229, 50, 'See project details'], ['wy', 745, 784, 42, 40, 'YAY'], ['wh', 795, 784, 60, 40, 'Heima']] },
+  wy: { hs: [['cy', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wh', 796, 784, 60, 40, 'Heima']] },
+  wh: { hs: [['ch', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wy', 746, 784, 42, 40, 'YAY']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
   cm: { h: 16177 / 1.5, strips: 6, hs: [['cy', 220, 10611, 250, 50, 'View YAY! case study'], ['wm', 486, 10610, 179, 52, 'Back to all work']] },
   cy: { h: 19647 / 1.5, strips: 7, hs: [['ch', 220, 12926, 266, 50, 'View Heima case study'], ['wm', 502, 12925, 179, 52, 'Back to all work']] },
@@ -277,7 +287,6 @@ addEventListener('resize', scaleCarousels);
 {
   const stage = document.querySelector('#v-home .stage'), layer = stage.querySelector('img');
   const parts = [ // [top, bottom, left, right, delay]
-    [60, 180, 60, 130, .4],      // signature
     [480, 516, 60, 600, .9],     // eyebrow
     [528, 598, 60, 1200, 1.1],   // headline line 1
     [598, 660, 60, 1200, 1.25],  // headline line 2
