@@ -35,20 +35,20 @@
   #v-wh { background: var(--navy) url("img/work-heima-bg.jpg") center / cover no-repeat; }
 
   /* intro + project screens: signature fixed top-left with the same margins as on case studies */
-  .fsig { position: fixed; z-index: 3; left: calc(72 / 1440 * 100vw); top: calc(72 / 1440 * 100vw); width: calc(36 / 1440 * 100vw); height: calc(93 / 1440 * 100vw);
+  .fsig { position: fixed; z-index: 3; left: 72px; top: 72px; width: 36px; height: 93px;
           background: #fff; opacity: .5; transition: opacity .25s; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat; }
   .fsig:hover, .fsig:focus-visible { opacity: 1; }
   .fsig:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   #v-home .fsig { opacity: 0; animation: msig .9s .4s cubic-bezier(.2,.7,.2,1) forwards; }
   #v-home .fsig:hover { opacity: 1; animation: none; }
-  @media (max-width: 760px) { .fsig { display: none; } }
+  @media (max-width: 760px) { .fsig, .contact, .toast { display: none; } }
   @media (prefers-reduced-motion: reduce) { #v-home .fsig { animation: none; opacity: .5; } }
   /* case studies: one long page made of stacked strips */
   .case { background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
   /* case studies: capped width so text and screens don't grow too large on big screens */
   .page { position: relative; width: 100%; max-width: var(--page-max, 1440px); margin: 0 auto; }
   .page img { display: block; width: 100%; height: auto; }
-  .case .sig { position: fixed; z-index: 3; left: calc(72 / 1440 * 100vw); top: calc(72 / 1440 * 100vw); width: calc(36 / 1440 * 100vw); height: calc(93 / 1440 * 100vw);
+  .case .sig { position: fixed; z-index: 3; left: 72px; top: 72px; width: 36px; height: 93px;
          background: #05092d; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat;
          opacity: .5; transition: opacity .25s, transform .25s; }
   /* signature as in Figma: 50 % ink, fixed while scrolling; full strength on hover */
@@ -64,12 +64,13 @@
   .case .hot:focus-visible { outline-color: var(--navy); }
   /* intro: the e-mail copies the address on click */
   .copy { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
-  .contact { position: absolute; right: 72px; top: 99px; display: flex; gap: 28px; }
+  /* fixed top-right, scaling with the window like the signature */
+  .contact { position: fixed; z-index: 3; right: 72px; top: 99px; display: flex; gap: 28px; }
   .contact a, .contact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
-           font: 400 16px/20px "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
+           font: 400 16px/1.25 "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
   .contact a:hover, .contact button:hover { color: #fff; }
   .contact :focus-visible, .copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
-  .toast { position: absolute; right: 72px; top: 146px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--navy);
+  .toast { position: fixed; z-index: 3; right: 72px; top: 146px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--navy);
            font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events: none; }
   .toast.on { opacity: 1; transform: none; }
   /* carousels on top of the case study images (designed at 1440 px, scaled with the page) */
@@ -110,7 +111,7 @@
     .mhome .copy-block { margin-top: auto; }
     .mhome .mcontact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin: 56px 0 0; position: relative; }
     .mhome .mcontact a, .mhome .mcontact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
-           font: 400 16px/20px "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
+           font: 400 16px/1.25 "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
     .mhome .mcontact a:active, .mhome .mcontact button:active { color: #fff; }
     .mhome .mtoast { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #05092d;
            font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
@@ -307,7 +308,7 @@ addEventListener('resize', scaleCarousels);
   const stage = document.querySelector('#v-home .stage');
   const toast = Object.assign(document.createElement('div'), { className: 'toast', textContent: 'Email copied' });
   toast.setAttribute('role', 'status');
-  stage.appendChild(toast);
+  document.getElementById('v-home').appendChild(toast);
   let timer;
   const copy = async () => {
     let ok = false;
@@ -332,7 +333,7 @@ addEventListener('resize', scaleCarousels);
   row.innerHTML = '<a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn ↗</a>'
     + `<button type="button" title="Copy email" aria-label="Copy email address ${EMAIL}">${EMAIL}</button>`;
   row.querySelector('button').addEventListener('click', copy);
-  stage.appendChild(row);
+  document.getElementById('v-home').appendChild(row);
 }
 
 /* fit 1440 × 900 screens to the window */
