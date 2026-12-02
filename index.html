@@ -515,15 +515,17 @@ const IDLE = 2500;
 document.querySelectorAll('.case').forEach(view => {
   const sig = view.querySelector('.sig'), top = view.querySelector('.totop');
   let last = 0, timer;
-  const set = away => { if (sig.classList.contains('away') !== away) { sig.classList.toggle('away', away); view.dispatchEvent(new Event('sigchange')); } };
+  /* the back-to-top button follows the signature: hides on scroll down and after IDLE, comes back on scroll up */
+  const set = away => {
+    top?.classList.toggle('idle', away);
+    if (sig.classList.contains('away') !== away) { sig.classList.toggle('away', away); view.dispatchEvent(new Event('sigchange')); }
+  };
   const held = () => [sig, view.querySelector('.psw'), top].some(el => el && (el.matches(':hover') || el.contains(document.activeElement)));
   const idle = () => { clearTimeout(timer); timer = setTimeout(() => {
     if (held()) return idle();
     if (view.scrollTop >= 120) set(true);
-    top?.classList.add('idle'); // the back-to-top button hides too (it comes back on the next scroll)
   }, IDLE); };
   view.addEventListener('scroll', () => {
-    top?.classList.remove('idle');
     const y = view.scrollTop;
     if (y < 120) set(false);
     else if (y > last + 4) set(true);
