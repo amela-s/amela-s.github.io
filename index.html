@@ -141,7 +141,7 @@
               opacity: 0; transition: opacity var(--ease); }
   .nav:hover .lbl, .nav:focus-visible .lbl { opacity: 1; }
   /* intros: cut the baked "See project details" out of the text layer, the live copy sits there */
-  .view:not(#v-home) .stage > img { clip-path: path(evenodd, "M0 0H1440V900H0Z M600 565H841V631H600Z M555 772H886V836H555Z"); }
+  .view:not(#v-home) .stage > img { clip-path: path(evenodd, "M0 0H1440V900H0Z M600 566H841V634H600Z M555 772H886V836H555Z"); }
   /* live project switcher (Figma "Project switcher"): sits where the baked one was, then sticks top-centre (72 px, in line with
      the signature) once the reader scrolls it there; while stuck it gets a navy, blurred background so it reads on the light page */
   .psw { position: fixed; z-index: 3; left: 50%; top: 0; transform-origin: 50% 0; display: flex; align-items: center; gap: 20px;
@@ -260,15 +260,15 @@
   </div>
 </section>
 <section class="view case joined" id="v-cm" aria-label="Massif"><a class="sig hot" href="#home" aria-label="Home"></a>
-  <div class="intro" id="v-wm"><div class="stage"><img src="img/work-massif-fg2.png?v=15" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></div>
+  <div class="intro" id="v-wm"><div class="stage"><img src="img/work-massif-fg3.png?v=16" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></div>
   <div class="page" id="massif-details"></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 <section class="view case joined" id="v-cy" aria-label="YAY"><a class="sig hot" href="#home" aria-label="Home"></a>
-  <div class="intro" id="v-wy"><div class="stage"><img src="img/work-yay-fg.png?v=13" alt="YAY: a digital gift card platform connecting people and businesses."></div></div>
+  <div class="intro" id="v-wy"><div class="stage"><img src="img/work-yay-fg3.png?v=16" alt="YAY: a digital gift card platform connecting people and businesses."></div></div>
   <div class="page" id="yay-details"></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 <section class="view case joined" id="v-ch" aria-label="Heima"><a class="sig hot" href="#home" aria-label="Home"></a>
-  <div class="intro" id="v-wh"><div class="stage"><img src="img/work-heima-fg2.png?v=13" alt="Heima: helping families organize household tasks and share responsibilities."></div></div>
+  <div class="intro" id="v-wh"><div class="stage"><img src="img/work-heima-fg3.png?v=16" alt="Heima: helping families organize household tasks and share responsibilities."></div></div>
   <div class="page" id="heima-details"></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 
@@ -276,9 +276,9 @@
 /* Clickable areas and links, read from the Figma prototype (x, y, w, h in Figma pixels). */
 const SCREENS = {
   home: { hs: [['wm', 82, 778, 226, 50, 'See selected work']] },
-  wm: { hs: [['cm', 606, 573, 229, 50, 'See project details']] }, /* the project switcher is a live, sticky element (.psw) */
-  wy: { hs: [['cy', 606, 573, 229, 50, 'See project details']] },
-  wh: { hs: [['ch', 606, 573, 229, 50, 'See project details']] },
+  wm: { hs: [['cm', 606, 575, 229, 50, 'See project details']] }, /* the project switcher is a live, sticky element (.psw) */
+  wy: { hs: [['cy', 606, 575, 229, 50, 'See project details']] },
+  wh: { hs: [['ch', 606, 575.5, 229, 50, 'See project details']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
   /* Massif: exported from the Test frame copy (no logo in the header), trimmed to its content */
   cm: { h: 16106 / 1.5, strips: 6, navy: 10173.06, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
