@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Amela Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <script>document.documentElement.classList.add('wait'); /* hide the first screen until its images and font are loaded */</script>
 <style>
   /* first load: keep the screen navy (animations paused) until the first screen is ready, then fade it in */
@@ -125,6 +125,82 @@
   .btn.outline-navy .face { border: calc(1 * var(--u)) solid rgba(255, 255, 255, .35); color: #fff; background: #05092d; }
   .btn.outline-navy:hover .face, .btn.outline-navy:focus-visible .face { background: #1c2358; border-color: transparent; }
   .btn.outline-navy:focus-visible .face { outline-color: #fff; }
+  /* Heima as live HTML (trial): laid out at the Figma width of 1440 and scaled with zoom (set in JS), so text stays sharp */
+  .hx { width: 1440px; zoom: var(--z, 1); color: #05092d; font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 400; }
+  .hx * { box-sizing: border-box; margin: 0; }
+  .hx-col { width: 1000px; margin: 0 auto; padding: 96px 0; display: flex; flex-direction: column; gap: 96px; }
+  .hx-sec { display: flex; flex-direction: column; gap: 32px; }
+  .hx-lbl { font-weight: 500; font-size: 13px; line-height: 20px; letter-spacing: 1.04px; text-transform: uppercase; color: rgba(0,1,13,.55); white-space: pre-wrap; }
+  .hx-p { font-size: 18px; line-height: 28px; color: rgba(5,9,45,.78); }
+  .hx-head { display: flex; flex-direction: column; gap: 40px; }
+  .hx-for { display: flex; flex-direction: column; gap: 12px; }
+  .hx-chips { display: flex; gap: 10px; }
+  .hx-chips span { border: 1px solid #d5d3d0; border-radius: 8px; padding: 10px 12px; font-weight: 500; font-size: 15px; line-height: 20px; }
+  .hx-facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .hx-facts dt { font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 1.04px; text-transform: uppercase; color: rgba(0,1,13,.5); margin-bottom: 12px; }
+  .hx-facts dd { font-size: 16px; line-height: 24px; }
+  .hx .hx-hero { display: block; width: 1000px; height: 557.895px; object-fit: cover; border-radius: 14.035px; }
+  .hx-st { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+  .hx-st mark { background: #2600ff; color: #fff; padding: 0 10px 2px; border-radius: 3px; }
+  .hx-cards { display: flex; gap: 20px; }
+  .hx-card { flex: 1; background: rgba(255,255,255,.7); border: 1px solid #e5e5e5; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .hx-card b { font-weight: 500; font-size: 14px; line-height: 20px; color: #2600ff; }
+  .hx-card h4 { font-weight: 500; font-size: 18px; line-height: 26px; }
+  .hx-card p { font-size: 15px; line-height: 22px; color: rgba(5,9,45,.72); }
+  .hx-h3 { font-weight: 500; font-size: 28px; line-height: 36px; }
+  .hx-subs { display: flex; flex-direction: column; gap: 96px; }
+  .hx-sub { display: flex; flex-direction: column; gap: 32px; }
+  .hx-sub h4 { position: relative; padding-left: 20px; font-weight: 500; font-size: 18px; line-height: 28px; text-box: trim-both cap alphabetic; }
+  .hx-sub h4::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 1px; background: #2600ff; }
+  @supports not (text-box: trim-both cap alphabetic) { .hx-sub h4 { line-height: 13px; } }
+  .hx-fig { display: flex; flex-direction: column; gap: 20px; }
+  .hx-phones { display: flex; gap: 17.544px; align-items: flex-start; }
+  .hx-phones.mid { height: 517.544px; align-items: center; }
+  .hx-phones img { display: block; width: 236.842px; height: 513.158px; object-fit: cover; border: .877px solid rgba(0,0,0,.12); border-radius: 21.053px; }
+  .hx-phones img.short { height: 512.281px; }
+  .hx-cap { font-size: 16px; line-height: 24px; color: rgba(5,9,45,.78); width: 849px; }
+  .hx-res { display: flex; gap: 7.758px; align-items: flex-start; }
+  .hx-crop { position: relative; overflow: hidden; }
+  .hx-crop img { position: absolute; display: block; max-width: none; }
+  .hx-res-r { width: 479.838px; display: flex; flex-direction: column; gap: 7.653px; }
+  .hx-list { padding-left: 27px; }
+  .hx-list li { list-style: disc; }
+  .hx-list strong { font-weight: 600; color: #05092d; }
+  .hx-stats { height: 180px; display: flex; background: rgba(255,255,255,.7); border: 1px solid #e5e5e5; border-radius: 20px; padding: 8px 0; }
+  .hx-stat { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 20px 28px; }
+  .hx-stat + .hx-stat { border-left: 1px solid #e5e5e5; }
+  .hx-stat b { font-weight: 500; font-size: 56px; line-height: 60px; letter-spacing: -1.12px; }
+  .hx-stat p { font-size: 16px; line-height: 24px; color: #45485e; }
+  .hx-stat strong { font-weight: 600; }
+  .hx-out { width: 850px; font-size: 18px; line-height: 30px; color: #45485e; }
+  .hx-learn { border-top: 1px solid #d5d3d0; padding-top: 32px; display: flex; flex-direction: column; gap: 16px; font-weight: 500; }
+  .hx-learn h4 { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 1.12px; text-transform: uppercase; color: #55586a; }
+  .hx-learn p { font-size: 22px; line-height: 32px; width: 849px; }
+  /* "Next project": navy to the window edges on wide screens, like the strip version's band */
+  .hx-next { position: relative; height: 564px; padding: 120px 220px; background: #05092d; color: #fff;
+             box-shadow: 0 0 0 100vmax #05092d; clip-path: inset(0 -100vmax -2px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .hx-next .hx-nl { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .hx-next .hx-st { font-size: 36px; line-height: 44px; letter-spacing: -.36px; }
+  .hx-next img { width: 252px; height: 70px; }
+  .hx-next .hx-logo-yay { width: 178.499px; }
+  .hx-next .hx-logo-heima { width: 272.313px; }
+  .hx-stack { display: flex; flex-direction: column; }
+  /* section headings without the cap trim (28 px tall, as in Figma) */
+  .hx-head2 { display: flex; flex-direction: column; gap: 4px; }
+  .hx-h4 { position: relative; padding-left: 20px; font-weight: 500; font-size: 18px; line-height: 28px; }
+  .hx-h4::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 1px; background: #2600ff; }
+  .hx-p16 { font-size: 16px; line-height: 24px; color: rgba(5,9,45,.78); }
+  .hx-p16 strong { font-weight: 600; }
+  .hx .hx-shot { display: block; width: 1000px; object-fit: cover; }
+  .hx-slot { height: 662px; }
+  .hx-cmp { display: flex; gap: 22.796px; }
+  .hx-cmp > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .hx-cmp h5 { font-weight: 500; font-size: 16px; line-height: 28px; color: rgba(5,9,45,.6); }
+  .hx .hx-cmp img { display: block; width: 488.602px; }
+  .car.inflow { position: relative; left: auto !important; top: auto !important; transform: none !important; }
+  .hx-acts { display: flex; align-items: center; gap: 16px; padding-top: 16px; }
+  .hx .btn { position: relative; display: block; --u: 1px; flex: none; }
+  .page .hx .btn.photo, .page .hx .btn.outline-navy { background: none; box-shadow: none; }
   /* back to top over the dark section: turns white so it stays visible */
   .totop.over-navy { background: #fff; color: #05092d; }
   .totop.over-navy.on:hover, .totop.over-navy.on:focus-visible { background: #eef0f6; }
@@ -172,6 +248,8 @@
   .contact a, .contact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
            font: 400 16px/1.25 "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
   .contact a:hover, .contact button:hover { color: #fff; }
+  /* link arrows: Instrument Sans has ↓ but not ↗, so both come from the same system font and match */
+  .ar { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   .contact :focus-visible, .copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
   /* phones: the contact links live at the bottom of the phone note only (this rule must come after the one above) */
   @media (max-width: 760px) { .contact { display: none; } }
@@ -221,6 +299,9 @@
     .mhome .mcontact a, .mhome .mcontact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
            font: 400 16px/1.25 "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
     .mhome .mcontact a:active, .mhome .mcontact button:active { color: #fff; }
+    /* CV and LinkedIn side by side (44 px tall tap areas, 40 px apart), the email on its own line below */
+    .mhome .mlinks { display: flex; gap: 40px; width: 100%; }
+    .mhome .mlinks a { padding: 12px 0; }
     .mhome .mtoast { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #05092d;
            font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
     .mhome .mtoast.on { opacity: 1; transform: none; }
@@ -261,15 +342,297 @@
 </section>
 <section class="view case joined" id="v-cm" aria-label="Massif"><a class="sig hot" href="#home" aria-label="Home"></a>
   <div class="intro" id="v-wm"><div class="stage"><img src="img/work-massif-fg3.png?v=16" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></div>
-  <div class="page" id="massif-details"></div>
+  <div class="page" id="massif-details"><div class="hx">
+    <div class="hx-col">
+      <header class="hx-head">
+        <div class="hx-sec" style="gap:20px">
+          <h2 class="hx-lbl">01  Product context</h2>
+          <p class="hx-p" style="width:946px">Massif is a private location database and collaboration workspace for production teams and location professionals.<br>It brings scattered location photos, notes, permits and contacts into one searchable private database, making it easier to reuse past scouting work, create location presentations and collaborate all in one place.</p>
+        </div>
+        <div class="hx-head">
+          <div class="hx-for"><h3 class="hx-lbl">Built for</h3><div class="hx-chips"><span>Location managers</span><span>Location scouts</span><span>Production companies</span><span>Their clients</span></div></div>
+          <dl class="hx-facts">
+            <div><dt>My role</dt><dd style="width:145px">Senior Product Designer</dd></div>
+            <div><dt>Responsibilities</dt><dd>Product design<br>Prototyping<br>Design system<br>Usability testing<br>Client collaboration</dd></div>
+            <div><dt>Duration</dt><dd>4 months, 2026</dd></div>
+            <div><dt>Platforms</dt><dd>Web app<br>Website</dd></div>
+            <div><dt>Tools</dt><dd>Figma<br>Figma Make<br>Claude</dd></div>
+          </dl>
+        </div>
+      </header>
+      <img class="hx-hero" src="img/massif/hero.jpg" width="2000" height="1116" alt="Location scouts on a mountain trail">
+      <section class="hx-sec">
+        <h2 class="hx-lbl">02  The challenge</h2>
+        <p class="hx-st"><span>Turning a public marketplace into</span><mark>one private, shared workflow,</mark><span>from organising materials to</span><span>choosing locations together</span></p>
+        <p class="hx-p">Massif originally started as a public marketplace, but it struggled to gain traction.<br>Interviews with location managers and scouts revealed the underlying problems:</p>
+        <div class="hx-cards">
+          <div class="hx-card"><b>01</b><div style="display:flex;flex-direction:column;gap:8px"><h4>Scattered location materials</h4><p>Years of photos, permits and contacts spread across Dropbox, Google Drive, email and decks.</p></div></div>
+          <div class="hx-card"><b>02</b><h4>No reusable workflow</h4><p>Without an easy way to reuse existing location selections, teams had to rebuild them from scratch for every production.</p></div>
+          <div class="hx-card"><b>03</b><h4>Fragmented collaboration</h4><p>Feedback and approvals were spread across calls, chats, emails and PDFs, making it difficult to keep track of decisions.</p></div>
+        </div>
+      </section>
+      <section class="hx-sec">
+        <h2 class="hx-lbl">03 my contribution</h2>
+        <p class="hx-p">As the project’s lead designer, I led the redesign of the web app and website, conducted usability testing in collaboration with the Product Manager, and continuously evolved the product’s design system.</p>
+        <h3 class="hx-h3">Web app redesign after the pivot</h3>
+        <div class="hx-sub" style="gap:20px"><h4>A context-driven navigation system</h4>
+          <div class="hx-p16" style="width:830px"><p>Adapting navigation to the way location managers organize and navigate their work.</p><p>&#8203;</p><p><strong>Problem</strong><br>During the initial pivot concept testing, users struggled to distinguish between locations in their general database and those belonging to a specific project. The existing navigation, inherited from Massif’s original location discovery platform, didn’t reflect how they organized their work.<br><br><strong>Solution</strong><br>Research revealed that users naturally structured their workflow around Projects, making them the central part of the platform. We introduced four navigation patterns, each used where most relevant: primary and secondary sidebars, tab navigation, and breadcrumbs on project detail pages.</p></div>
+        </div>
+        <div class="hx-slot"></div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Improved location browsing (grid and list views)</h4><p class="hx-p16">Location managers review many photos and videos per location. Grid and list views let them switch between scanning everything at once and reviewing media in detail, with location details always alongside.</p></div>
+        <div class="hx-slot"></div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Smart search introduced</h4><p class="hx-p16">Users often remember what a location looks like, not what it is called.<br>Search now accepts names, descriptions of a scene or a reference image.</p></div>
+        <div class="hx-slot"></div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Improved location editing</h4><p class="hx-p16">Editing and organizing photos one by one was slow. Users can now select several photos to hide, move or delete them, and edit location details in the same view.</p></div>
+        <img class="hx-shot" src="img/massif/edit.jpg" width="2000" height="1423" style="height:711.111px;border-radius:7.027px" alt="Editing a location with several photos selected" loading="lazy">
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Refined voting and commenting</h4><p class="hx-p16">Feedback was scattered across calls, chats and emails, making it difficult to keep discussions organised. Users can now pin comments to specific photos or videos, mention relevant team members using @mentions, or leave general comments unrelated to any specific media.</p></div>
+        <img class="hx-shot" src="img/massif/comment.jpg" width="2000" height="1578" style="height:788.889px;border-radius:7.033px" alt="Commenting on a location photo" loading="lazy">
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Improved sharing options to support collaboration</h4><p class="hx-p16">Production companies share projects with clients and freelancers.<br>Permissions are set per collaborator, so everyone sees only what they should, such as prices or contacts.</p></div>
+        <img class="hx-shot" src="img/massif/menus.jpg" width="2000" height="1523" style="height:761.111px;border-radius:7.03px" alt="Sharing and permission menus" loading="lazy">
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Website redesign and updated messaging</h4><p class="hx-p16">The existing website positioned Massif as a public marketplace. Following the pivot, we redesigned the website to communicate its new direction as a private workspace for production teams and invite users to join Early Access.</p></div>
+        <div class="hx-cmp">
+          <div><h5>Before</h5><img src="img/massif/web-before.jpg" width="978" height="2483" style="height:1241.171px" alt="The old Massif website" loading="lazy"></div>
+          <div><h5>After</h5><img src="img/massif/web-after.jpg" width="978" height="2485" style="height:1242.056px" alt="The redesigned Massif website" loading="lazy"></div>
+        </div>
+      </section>
+      <section class="hx-sec">
+        <h2 class="hx-lbl" style="color:#55586a;letter-spacing:1.35px">04  OUtcomeS and learnings</h2>
+        <p class="hx-st"><mark>Four production companies joined</mark><span>as development partners before launch</span></p>
+        <div class="hx-stats" style="height:232px">
+          <div class="hx-stat"><b>100%</b><p><strong>of participants</strong> in concept validation expressed willingness to use Massif</p></div>
+          <div class="hx-stat"><b>4</b><p><strong>production companies</strong> joined as development partners before launch</p></div>
+          <div class="hx-stat"><b>50+</b><p><strong>producers</strong> involved in concept validation</p></div>
+          <div class="hx-stat"><b>20+</b><p><strong>location managers</strong> involved in concept validation</p></div>
+        </div>
+        <p class="hx-out" style="width:1000px">Over four months of close collaboration, we redesigned the platform and website, creating a more unified workflow and a clearer product experience. The redesigned features received positive feedback during usability testing.</p>
+        <div class="hx-learn"><h4>What I learned</h4><p style="width:877px">This project showed me how research insights can reshape a product’s direction and why it’s important to stay open to challenging the original approach. I also learned to balance competing client requests within a tight timeframe.</p></div>
+      </section>
+    </div>
+    <section class="hx-next" aria-label="Next project">
+      <p class="hx-nl" style="white-space:pre">Next project  ·  02 / 03</p>
+      <img class="hx-logo-yay" src="img/massif/yay-logo.svg" width="178.499" height="70" alt="YAY!">
+      <p class="hx-st" style="gap:0"><mark>A digital gift card platform</mark><span>that helps nurture human connections</span></p>
+      <div class="hx-acts">
+        <a class="btn photo" href="#cy" style="width:250px;height:54px"><span class="face"><span>View YAY! case study</span><svg viewBox="0 0 20 20" fill="none"><path d="M4.1665 10.0003H15.8332M9.99984 15.8337L15.8332 10.0003L9.99984 4.16699" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn outline-navy" href="#wm" style="width:179px;height:56px"><span class="face"><span>Back to all work</span></span></a>
+      </div>
+    </section>
+  </div></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 <section class="view case joined" id="v-cy" aria-label="YAY"><a class="sig hot" href="#home" aria-label="Home"></a>
   <div class="intro" id="v-wy"><div class="stage"><img src="img/work-yay-fg3.png?v=16" alt="YAY: a digital gift card platform connecting people and businesses."></div></div>
-  <div class="page" id="yay-details"></div>
+  <div class="page" id="yay-details"><div class="hx">
+    <div class="hx-col">
+      <header class="hx-head">
+        <div class="hx-sec" style="gap:20px">
+          <h2 class="hx-lbl">01  Product context</h2>
+          <p class="hx-p" style="width:947px">YAY started as a digital gifting platform and evolved into YAY Payments, an embedded finance platform that enables businesses to distribute funds through virtual Visa cards for rewards, incentives, expenses and gifts — from individual payments to bulk payouts.</p>
+        </div>
+        <div class="hx-head">
+          <div class="hx-for"><h3 class="hx-lbl">Built for</h3><div class="hx-chips"><span>HR teams</span><span>Sales &amp; research teams</span><span>Gift recipients</span></div></div>
+          <dl class="hx-facts">
+            <div><dt>My role</dt><dd style="width:154px">Senior Product Designer</dd></div>
+            <div><dt>Responsibilities</dt><dd>Product design<br>Prototyping<br>Usability testing<br>Design system<br>Marketing visuals<br>Client collaboration</dd></div>
+            <div><dt>Duration</dt><dd>3 years, 2022–2025</dd></div>
+            <div><dt>Platforms</dt><dd style="width:120px">Mobile app, business web app, website</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd></div>
+          </dl>
+        </div>
+      </header>
+      <img class="hx-hero" src="img/yay/hero.jpg" width="2000" height="1116" alt="YAY gift cards">
+      <section class="hx-sec">
+        <h2 class="hx-lbl">02  The challenge</h2>
+        <p class="hx-st"><mark>Expand beyond the limitations</mark><span>of a closed-loop gifting model</span></p>
+        <p class="hx-p" style="width:850px">YAY initially operated as a closed-loop gifting platform, where gift cards could only be redeemed at selected partner merchants. This created friction for both recipients and businesses, while making growth dependent on continuously onboarding new merchants.<br><br>User research helped uncover three key limitations:</p>
+        <div class="hx-cards">
+          <div class="hx-card"><b>01</b><h4>Limited acceptance</h4><p>Merchants needed dedicated POS hardware to accept YAY cards.</p></div>
+          <div class="hx-card"><b>02</b><h4>Limited choice</h4><p>Recipients could only spend their gifts at selected partner merchants.</p></div>
+          <div class="hx-card"><b>03</b><h4>Scalability</h4><p>Expanding the network required onboarding merchants one by one.</p></div>
+        </div>
+      </section>
+      <section class="hx-sec">
+        <h2 class="hx-lbl">03 my contribution</h2>
+        <p class="hx-p">Over three years, I led product design across YAY’s mobile app and business web platform, working closely with the Product Manager to evolve the product and address changing business and user needs. I translated research insights and product requirements into UX/UI solutions, participated in usability testing, contributed to the design system, and played a key design role in developing two additional products built on YAY’s existing infrastructure.</p>
+        <h3 class="hx-h3">From a gift card app to a payments platform</h3>
+        <div class="hx-stack" style="gap:20px">
+          <div class="hx-head2"><h4 class="hx-h4">Starting point — barcode-based gift cards</h4></div>
+          <div class="hx-stack" style="gap:32px">
+            <img class="hx-shot" src="img/yay/start-web.jpg" width="2000" height="1181" style="height:590.1px" alt="The original YAY web app" loading="lazy">
+            <img class="hx-shot" src="img/yay/start-phones.jpg" width="2000" height="810" style="height:404.8px" alt="The original YAY mobile app" loading="lazy">
+          </div>
+        </div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Mobile app 1.0</h4><p class="hx-p16">One card for all YAY partner merchants</p></div>
+        <div class="hx-stack" style="gap:20px">
+          <img class="hx-shot" src="img/yay/m1-row1.jpg" width="2000" height="807" style="height:403.1px" alt="Mobile app 1.0: card, gifts and brands" loading="lazy">
+          <img class="hx-shot" src="img/yay/m1-row2.jpg" width="2000" height="807" style="height:403.1px" alt="Mobile app 1.0: sending a gift" loading="lazy">
+        </div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Web app 1.0</h4><p class="hx-p16">Separate experiences for different business roles</p></div>
+        <div class="hx-slot"></div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Mobile app 2.0</h4><p class="hx-p16">One card accepted worldwide</p></div>
+        <img class="hx-shot" src="img/yay/m2-row.jpg" width="2000" height="812" style="height:405.9px" alt="Mobile app 2.0: a virtual Visa card" loading="lazy">
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Web app 2.0</h4><p class="hx-p16">More control over teams, budgets and permissions (Company admin, Team Manager, Sender user roles)</p></div>
+        <div class="hx-slot"></div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Ready-to-use message templates for HR teams (addressing pain point identified in user interviews)</h4><p class="hx-p16">HR teams told us that writing a personal message for every gift took too long. Ready-made templates let them send a thoughtful gift in a few clicks.</p></div>
+        <div class="hx-slot" style="height:661px"></div>
+      </section>
+      <section class="hx-stack" style="gap:56px">
+        <div class="hx-stack" style="gap:32px">
+          <div class="hx-head2"><h4 class="hx-h4">2 new products built with YAY’s technology</h4></div>
+          <div class="hx-stack" style="gap:20px">
+            <p class="hx-p16">Health spending (HSA/FSA) management platform</p>
+            <img class="hx-shot" src="img/yay/hsa-web.jpg" width="2000" height="1181" style="height:590.4px" alt="Health spending platform: web app" loading="lazy">
+            <img class="hx-shot" src="img/yay/hsa-phones.jpg" width="2000" height="806" style="height:402.6px" alt="Health spending platform: mobile app" loading="lazy">
+          </div>
+        </div>
+        <div class="hx-stack" style="gap:20px">
+          <p class="hx-p16">E-git card platform for Icelandic shopping centre</p>
+          <img class="hx-shot" src="img/yay/mall-web.jpg" width="2000" height="1181" style="height:590.3px" alt="Gift card platform for a shopping centre" loading="lazy">
+        </div>
+      </section>
+      <section class="hx-sec">
+        <div class="hx-head2"><h4 class="hx-h4">Website 2.0 — repositioning to YAY Payments</h4></div>
+        <img class="hx-shot" src="img/yay/site-menu.jpg" width="2000" height="1250" style="height:625px" alt="YAY Payments website menu" loading="lazy">
+        <img class="hx-shot" src="img/yay/site-pages.jpg" width="2000" height="2943" style="height:1471.3px" alt="YAY Payments website pages" loading="lazy">
+      </section>
+      <section class="hx-sec">
+        <h2 class="hx-lbl">04  Outcomes and learnings</h2>
+        <p class="hx-st"><span>A simple e-gift card platform</span><mark>expanded into YAY Payments,</mark><span>an embedded finance platform</span></p>
+        <div class="hx-stats" style="height:228px">
+          <div class="hx-stat"><b>3</b><p><strong>years</strong> of continuous product development</p></div>
+          <div class="hx-stat"><b>2</b><p><strong>core platforms</strong> evolved and expanded</p></div>
+          <div class="hx-stat"><b>2</b><p><strong>additional products</strong> designed and built on YAY’s existing infrastructure</p></div>
+          <div class="hx-stat"><b>11/12</b><p><strong>HR professionals</strong> identified the open-loop card as YAY’s biggest advantage</p></div>
+        </div>
+        <p class="hx-out" style="width:947px">For recipients, limited-use gift cards evolved into a single Visa card they could use worldwide.<br>For businesses, YAY expanded to support increasingly complex gifting, rewards and payout workflows — evolving into YAY Payments.</p>
+        <div class="hx-learn"><h4>What I learned</h4><p>I learned to think beyond individual products and screens. Working across multiple products built on shared technology taught me to balance consistency and reusable functionality with different user needs and workflows.</p></div>
+      </section>
+    </div>
+    <section class="hx-next" aria-label="Next project">
+      <p class="hx-nl" style="white-space:pre">Next project  ·  03 / 03</p>
+      <img class="hx-logo-heima" src="img/yay/heima-logo.svg" width="272.313" height="70" alt="Heima">
+      <p class="hx-st"><mark>Helping families organize household</mark><span>tasks and share responsibilities</span></p>
+      <div class="hx-acts">
+        <a class="btn photo" href="#ch" style="width:266px;height:54px"><span class="face"><span>View Heima case study</span><svg viewBox="0 0 20 20" fill="none"><path d="M4.1665 10.0003H15.8332M9.99984 15.8337L15.8332 10.0003L9.99984 4.16699" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn outline-navy" href="#wm" style="width:179px;height:56px"><span class="face"><span>Back to all work</span></span></a>
+      </div>
+    </section>
+  </div></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 <section class="view case joined" id="v-ch" aria-label="Heima"><a class="sig hot" href="#home" aria-label="Home"></a>
   <div class="intro" id="v-wh"><div class="stage"><img src="img/work-heima-fg3.png?v=16" alt="Heima: helping families organize household tasks and share responsibilities."></div></div>
-  <div class="page" id="heima-details"></div>
+  <div class="page" id="heima-details"><div class="hx">
+    <div class="hx-col">
+      <header class="hx-head">
+        <div class="hx-sec" style="gap:20px">
+          <h2 class="hx-lbl">01  Product context</h2>
+          <p class="hx-p" style="width:947px">Heima is a mobile app that helps families organise household chores through shared tasks and rewards. Heima asked us to evaluate the usability and discoverability of its new Rewards Shop and Activity Log, understand how families manage household tasks, and identify opportunities to improve the overall experience.</p>
+        </div>
+        <div class="hx-head">
+          <div class="hx-for"><h3 class="hx-lbl">Built for</h3><div class="hx-chips"><span>Parents</span><span>Children</span></div></div>
+          <dl class="hx-facts">
+            <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
+            <div><dt>Responsibilities</dt><dd>Research<br>Prototyping<br>Usability testing<br>UX improvements<br>UI improvements<br>Client collaboration</dd></div>
+            <div><dt>Duration</dt><dd>2 months, 2025</dd></div>
+            <div><dt>Platforms</dt><dd>Mobile app</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd></div>
+          </dl>
+        </div>
+      </header>
+      <img class="hx-hero" src="img/heima/hero.jpg" width="2340" height="1561" alt="Heima app screens">
+      <section class="hx-sec">
+        <h2 class="hx-lbl">02 The challenge</h2>
+        <p class="hx-st"><span>Making household tasks</span><mark>easier to manage and track</mark></p>
+        <p class="hx-p" style="width:849px">Parents often struggle to maintain a consistent system for managing household chores. While Heima offered a valuable way to organise tasks and motivate children through rewards, we needed to understand how easily families could navigate the app, track progress and use its new features.</p>
+        <p class="hx-p">The key findings:</p>
+        <div class="hx-cards">
+          <div class="hx-card"><b>01</b><h4>Unclear progress</h4><p>Most participants struggled to understand task circles, colours, points and frequency. It wasn’t clear who had completed which tasks.</p></div>
+          <div class="hx-card"><b>02</b><h4>Hidden features</h4><p>Most participants struggled to find the Rewards Shop and Activity Log after scrolling through the app.</p></div>
+          <div class="hx-card"><b>03</b><h4>Missed filters</h4><p>Most participants overlooked the filters, making it harder to narrow down tasks and understand what was due or overdue.</p></div>
+        </div>
+      </section>
+      <section class="hx-sec">
+        <h2 class="hx-lbl">03 my contribution</h2>
+        <p class="hx-p">I designed the research prototype, defined the testing scope and approach, and conducted research sessions with parents and children alongside the Product Manager. I synthesised the findings into actionable insights, redesigned the agreed areas of the app, and provided recommendations for future improvements.</p>
+        <h3 class="hx-h3">From research findings to a clearer home screen</h3>
+        <div class="hx-subs">
+          <div class="hx-sub"><h4>Before — the original app</h4>
+            <div class="hx-fig">
+              <div class="hx-phones"><img src="img/heima/before-1.png" width="540" height="1171" alt="Original home screen" loading="lazy"><img src="img/heima/before-2.png" width="540" height="1171" alt="Original task list" loading="lazy"><img class="short" src="img/heima/before-3.png" width="540" height="1168" alt="Original screen" loading="lazy"><img src="img/heima/before-4.png" width="540" height="1171" alt="Original child screen" loading="lazy"></div>
+              <p class="hx-cap">The original interface made it difficult to understand task progress, ownership and frequency at a glance.</p>
+            </div>
+          </div>
+          <div class="hx-sub"><h4>Research — 10 participants</h4>
+            <div class="hx-res">
+              <div class="hx-crop" style="width:512.404px;height:695.534px"><img src="img/heima/research-1.png" alt="Research notes" loading="lazy" style="height:100.06%;left:-6.31%;top:0;width:112.59%"></div>
+              <div class="hx-res-r">
+                <div class="hx-crop" style="aspect-ratio:585/184"><img src="img/heima/research-2.png" alt="" loading="lazy" style="height:117.95%;left:-.02%;top:-17.93%;width:100.02%"></div>
+                <div class="hx-crop" style="aspect-ratio:585/300"><img src="img/heima/research-3.png" alt="" loading="lazy" style="height:111.28%;left:-.02%;top:-11.32%;width:100.02%"></div>
+                <div class="hx-crop" style="aspect-ratio:1664/982"><img src="img/heima/research-4.png" alt="" loading="lazy" style="inset:0;width:100%;height:100%;object-fit:cover"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hx-sub"><h4>After — the redesigned experience</h4>
+            <div class="hx-fig">
+              <div class="hx-phones mid"><img src="img/heima/after-1.png" width="540" height="1171" alt="Redesigned home screen" loading="lazy"><img src="img/heima/after-2.png" width="540" height="1171" alt="Filter options" loading="lazy"><img src="img/heima/after-3.png" width="540" height="1171" alt="Filter options" loading="lazy"><img src="img/heima/after-4.png" width="540" height="1171" alt="Filter options" loading="lazy"></div>
+              <div class="hx-p">
+                <p>Based on the findings, I redesigned the agreed-upon areas of the app, prioritising improvements within the available timeframe.</p>
+                <p>&#8203;</p>
+                <ul class="hx-list">
+                  <li><strong>Home screen:</strong> Reorganised key elements to provide a clearer overview (profile switcher, weekly goal card, clear category sections).</li>
+                  <li><strong>Main navigation:</strong> Redesigned to make the Rewards Shop and Activity Log easier to access.</li>
+                  <li><strong>Task layout:</strong> Improved to make task ownership and progress clearer.</li>
+                  <li><strong>Filters:</strong> Made more visible and easier to access.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="hx-sec">
+        <h2 class="hx-lbl">04  Outcomes and learnings</h2>
+        <p class="hx-st"><span>From research insights</span><mark>to actionable improvements</mark></p>
+        <div class="hx-stats">
+          <div class="hx-stat"><b>10</b><p><strong>research participants</strong><br>(5 parents + 5 children)</p></div>
+          <div class="hx-stat"><b>7</b><p><strong>usability findings</strong> identified</p></div>
+          <div class="hx-stat"><b>4</b><p><strong>UX improvements</strong> designed for key app areas</p></div>
+          <div class="hx-stat"><b>3</b><p><strong>future opportunities</strong> shared with the client</p></div>
+        </div>
+        <p class="hx-out">The research identified four areas for immediate UX improvements: household progress visibility, navigation, task clarity and filtering. We also shared three opportunities for future development with the client: task scheduling, reminders for unfinished tasks and faster task approval through photo uploads.</p>
+        <div class="hx-learn"><h4>What I learned</h4><p>Working with parents and children taught me to adapt my research approach to different audiences. I also learned to turn research insights into actionable design improvements while balancing immediate UX issues with longer-term product opportunities.</p></div>
+      </section>
+    </div>
+    <section class="hx-next" aria-label="Next project">
+      <p class="hx-nl">Next project · 01 / 03</p>
+      <img src="img/heima/massif-logo.svg" width="252" height="70" alt="Massif">
+      <p class="hx-st"><mark>All-in-one location workspace</mark><span>for production teams and location professionals</span></p>
+      <div class="hx-acts">
+        <a class="btn photo" href="#cm" style="width:267px;height:54px"><span class="face"><span>View Massif case study</span><svg viewBox="0 0 20 20" fill="none"><path d="M4.1665 10.0003H15.8332M9.99984 15.8337L15.8332 10.0003L9.99984 4.16699" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn outline-navy" href="#wm" style="width:179px;height:56px"><span class="face"><span>Back to all work</span></span></a>
+      </div>
+    </section>
+  </div></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 
 <script>
@@ -281,12 +644,12 @@ const SCREENS = {
   wh: { hs: [['ch', 606, 575.5, 229, 50, 'See project details']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
   /* Massif: exported from the Test frame copy (no logo in the header), trimmed to its content */
-  cm: { h: 16106 / 1.5, strips: 6, navy: 10173.06, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
+  cm: { h: 16106 / 1.5, strips: 6, navy: 10173.06, html: true, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
         hs: [['cy', 220, 10566.06, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 10565.06, 179, 56, 'Back to all work', 'outline-navy']] },
   /* YAY and Heima: same new layout as Massif (paper #f5f1ea, dark "Next project" section at the end) */
-  cy: { h: 19729 / 1.5, strips: 7, navy: 12588.46,
+  cy: { h: 19729 / 1.5, strips: 7, navy: 12588.46, html: true,
         hs: [['ch', 220, 12981.46, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12980.46, 179, 56, 'Back to all work', 'outline-navy']] },
-  ch: { h: 9034 / 1.5, strips: 4, navy: 5458.13,
+  ch: { h: 9034 / 1.5, strips: 4, navy: 5458.13, html: true, /* live HTML; ?case=img shows the image strips */
         hs: [['cm', 220, 5851.13, 267, 54, 'View Massif case study', 'photo'], ['wm', 503, 5850.13, 179, 56, 'Back to all work', 'outline-navy']] }
 };
 const FILES = { cm: 'massifv', cy: 'yayt', ch: 'heimas' };
@@ -308,8 +671,16 @@ const hot = ([to, x, y, w, h, label, kindSet], box) => {
   else Object.assign(a.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
   return a;
 };
+const STRIPS = /^img$/.test(new URLSearchParams(location.search).get('case') || new URLSearchParams(location.search).get('heima') || '');
 for (const [k, s] of Object.entries(SCREENS)) {
   const view = document.getElementById('v-' + k);
+  const hx = view.querySelector('.hx');
+  if (hx && s.html && !STRIPS) { // live HTML page: scale the 1440 px layout to the page width
+    const page = hx.parentElement, fit = () => hx.style.setProperty('--z', page.clientWidth / 1440 || 1);
+    new ResizeObserver(fit).observe(page); fit();
+    continue;
+  }
+  hx?.remove();
   if (s.strips) {
     const page = view.querySelector('.page');
     for (let i = 0; i < s.strips; i++) {
@@ -390,7 +761,8 @@ for (const [k, list] of Object.entries(CAROUSELS)) {
           <div class="car-arrows"><button type="button" class="prev" aria-label="Previous screen">←</button><button type="button" class="next" aria-label="Next screen">→</button></div>
         </div>
       </div>`;
-    page.appendChild(el);
+    const slot = page.querySelectorAll('.hx-slot')[ci];
+    if (slot) { el.classList.add('inflow'); slot.appendChild(el); } else page.appendChild(el);
     const track = el.querySelector('.car-track'), imgs = [...track.children], dots = [...el.querySelectorAll('.car-dots button')];
     const prev = el.querySelector('.prev'), next = el.querySelector('.next');
     let cur = 0;
@@ -577,10 +949,11 @@ document.querySelectorAll('.joined').forEach(view => {
   view.addEventListener('sigchange', placePsw);
   addEventListener('resize', placePsw);
   new ResizeObserver(placePsw).observe(view); // re-place when the view is shown
+  const band = view.querySelector('.navy-bleed, .hx-next');
   const update = () => {
     placePsw();
     const y = view.scrollTop;
-    const navyTop = details.getBoundingClientRect().top + details.offsetHeight * SCREENS[k].navy / SCREENS[k].h; // in the window
+    const navyTop = band ? band.getBoundingClientRect().top : details.getBoundingClientRect().top + details.offsetHeight * SCREENS[k].navy / SCREENS[k].h; // in the window
     sig.classList.toggle('dark', y < details.offsetTop - 120 || navyTop < 72 + 93);
     btn.classList.toggle('on', y > details.offsetTop + THRESHOLD);
     btn.classList.toggle('over-navy', navyTop < innerHeight - 72);
@@ -588,7 +961,6 @@ document.querySelectorAll('.joined').forEach(view => {
   view.addEventListener('scroll', update, { passive: true });
   update();
   /* hide the button once the "Next project" section reaches it (button: 72 px from the bottom, 52 px tall) */
-  const band = view.querySelector('.navy-bleed');
   if (band) new IntersectionObserver(([e]) => btn.classList.toggle('end', e.isIntersecting),
     { root: view, rootMargin: '0px 0px -124px 0px' }).observe(band);
   /* a native <button>: Tab reaches it, Enter and Space activate it */
