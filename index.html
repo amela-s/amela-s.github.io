@@ -55,6 +55,10 @@
   .totop.on:hover, .totop.on:focus-visible { background: var(--navy-hover); transform: var(--lift); }
   .totop.on:active { transform: var(--press); box-shadow: none; }
   .totop:focus-visible { outline: 2px solid #05092d; outline-offset: 3px; }
+  /* hidden again when the reader stops scrolling for a while (same timer as the signature) */
+  /* .end: also hidden while the dark "Next project" section is on screen (it has its own way out) */
+  .totop.on.idle, .totop.on.end { opacity: 0; visibility: hidden; transform: translateY(8px);
+                   transition: opacity .3s ease, transform var(--ease), background-color var(--ease), box-shadow var(--ease), visibility 0s linear .3s; }
   @media (prefers-reduced-motion: reduce) { .totop { transform: none; } }
   #v-wy { background: var(--navy) url("img/work-yay-bg.jpg?v=13") center / cover no-repeat; }
   #v-wh { background: var(--navy) url("img/work-heima-bg.jpg?v=13") center / cover no-repeat; }
@@ -509,12 +513,17 @@ matchMedia('(max-width: 760px)').addEventListener('change', () => { current = nu
    for IDLE ms. The sticky project switcher (.psw) follows the signature; a "sigchange" event tells it to re-check. */
 const IDLE = 2500;
 document.querySelectorAll('.case').forEach(view => {
-  const sig = view.querySelector('.sig');
+  const sig = view.querySelector('.sig'), top = view.querySelector('.totop');
   let last = 0, timer;
   const set = away => { if (sig.classList.contains('away') !== away) { sig.classList.toggle('away', away); view.dispatchEvent(new Event('sigchange')); } };
-  const held = () => [sig, view.querySelector('.psw')].some(el => el && (el.matches(':hover') || el.contains(document.activeElement)));
-  const idle = () => { clearTimeout(timer); timer = setTimeout(() => { if (view.scrollTop >= 120 && !held()) set(true); else if (held()) idle(); }, IDLE); };
+  const held = () => [sig, view.querySelector('.psw'), top].some(el => el && (el.matches(':hover') || el.contains(document.activeElement)));
+  const idle = () => { clearTimeout(timer); timer = setTimeout(() => {
+    if (held()) return idle();
+    if (view.scrollTop >= 120) set(true);
+    top?.classList.add('idle'); // the back-to-top button hides too (it comes back on the next scroll)
+  }, IDLE); };
   view.addEventListener('scroll', () => {
+    top?.classList.remove('idle');
     const y = view.scrollTop;
     if (y < 120) set(false);
     else if (y > last + 4) set(true);
@@ -523,7 +532,7 @@ document.querySelectorAll('.case').forEach(view => {
     idle();
   }, { passive: true });
   sig.addEventListener('focus', () => { set(false); idle(); });
-  view.addEventListener('focusin', idle); view.addEventListener('pointerover', e => { if (e.target.closest('.sig, .psw')) idle(); });
+  view.addEventListener('focusin', idle); view.addEventListener('pointerover', e => { if (e.target.closest('.sig, .psw, .totop')) idle(); });
 });
 document.querySelectorAll('.joined').forEach(view => {
   const k = view.id.slice(2), details = view.querySelector('.page');
@@ -569,6 +578,10 @@ document.querySelectorAll('.joined').forEach(view => {
   };
   view.addEventListener('scroll', update, { passive: true });
   update();
+  /* hide the button once the "Next project" section reaches it (button: 72 px from the bottom, 52 px tall) */
+  const band = view.querySelector('.navy-bleed');
+  if (band) new IntersectionObserver(([e]) => btn.classList.toggle('end', e.isIntersecting),
+    { root: view, rootMargin: '0px 0px -124px 0px' }).observe(band);
   /* a native <button>: Tab reaches it, Enter and Space activate it */
   btn.addEventListener('click', () => {
     view.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
