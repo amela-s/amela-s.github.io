@@ -77,6 +77,8 @@
   /* case studies: capped width so text and screens don't grow too large on big screens */
   .page { position: relative; width: 100%; max-width: var(--page-max, 1440px); margin: 0 auto; }
   .page img { display: block; width: 100%; height: auto; }
+  picture { display: contents; }
+  picture > source { display: none; }
   .case .sig { position: fixed; z-index: 3; left: 72px; top: 72px; width: 36px; height: 93px;
          background: #17241b; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat;
          opacity: .5; transition: opacity .25s, transform .25s; }
@@ -364,7 +366,7 @@
           </dl>
         </div>
       </header>
-      <img class="hx-hero" src="img/massif/hero.jpg" width="2000" height="1116" alt="Location scouts on a mountain trail">
+      <picture><source type="image/avif" srcset="img/av/massif-hero-1000.avif 1000w, img/av/massif-hero-2000.avif 2000w, img/av/massif-hero-2500.avif 2500w" sizes="69.44vw"><img class="hx-hero" src="img/massif/hero.jpg" width="2000" height="1116" alt="Location scouts on a mountain trail"></picture>
       <section class="hx-sec">
         <h2 class="hx-lbl">02  The challenge</h2>
         <p class="hx-st"><span>Turning a public marketplace into</span><mark>one private, shared workflow,</mark><span>from organising materials to</span><span>choosing locations together</span></p>
@@ -394,21 +396,21 @@
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Improved location editing</h4><p class="hx-p16">Editing and organizing photos one by one was slow. Users can now select several photos to hide, move or delete them, and edit location details in the same view.</p></div>
-        <img class="hx-shot" src="img/massif/edit.jpg" width="2000" height="1423" style="height:711.111px;border-radius:7.027px" alt="Editing a location with several photos selected" loading="lazy">
+        <picture><source type="image/avif" srcset="img/av/massif-edit-1000.avif 1000w, img/av/massif-edit-2000.avif 2000w, img/av/massif-edit-3000.avif 3000w" sizes="69.44vw"><img class="hx-shot" src="img/massif/edit.jpg" width="2000" height="1423" style="height:711.111px;border-radius:7.027px" alt="Editing a location with several photos selected" loading="lazy"></picture>
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Refined voting and commenting</h4><p class="hx-p16">Feedback was scattered across calls, chats and emails, making it difficult to keep discussions organised. Users can now pin comments to specific photos or videos, mention relevant team members using @mentions, or leave general comments unrelated to any specific media.</p></div>
-        <img class="hx-shot" src="img/massif/comment.jpg" width="2000" height="1578" style="height:788.889px;border-radius:7.033px" alt="Commenting on a location photo" loading="lazy">
+        <picture><source type="image/avif" srcset="img/av/massif-comment-1000.avif 1000w, img/av/massif-comment-2000.avif 2000w, img/av/massif-comment-2280.avif 2280w" sizes="69.44vw"><img class="hx-shot" src="img/massif/comment.jpg" width="2000" height="1578" style="height:788.889px;border-radius:7.033px" alt="Commenting on a location photo" loading="lazy"></picture>
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Improved sharing options to support collaboration</h4><p class="hx-p16">Production companies share projects with clients and freelancers.<br>Permissions are set per collaborator, so everyone sees only what they should, such as prices or contacts.</p></div>
-        <img class="hx-shot" src="img/massif/menus.jpg" width="2000" height="1523" style="height:761.111px;border-radius:7.03px" alt="Sharing and permission menus" loading="lazy">
+        <picture><source type="image/avif" srcset="img/av/massif-menus-1000.avif 1000w, img/av/massif-menus-2000.avif 2000w, img/av/massif-menus-2280.avif 2280w" sizes="69.44vw"><img class="hx-shot" src="img/massif/menus.jpg" width="2000" height="1523" style="height:761.111px;border-radius:7.03px" alt="Sharing and permission menus" loading="lazy"></picture>
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Website redesign and updated messaging</h4><p class="hx-p16">The existing website positioned Massif as a public marketplace. Following the pivot, we redesigned the website to communicate its new direction as a private workspace for production teams and invite users to join Early Access.</p></div>
         <div class="hx-cmp">
-          <div><h5>Before</h5><img src="img/massif/web-before.jpg" width="978" height="2483" style="height:1241.171px" alt="The old Massif website" loading="lazy"></div>
-          <div><h5>After</h5><img src="img/massif/web-after.jpg" width="978" height="2485" style="height:1242.056px" alt="The redesigned Massif website" loading="lazy"></div>
+          <div><h5>Before</h5><picture><source type="image/avif" srcset="img/av/massif-web-before-600.avif 600w, img/av/massif-web-before-1154.avif 1154w" sizes="33.96vw"><img src="img/massif/web-before-2.jpg" width="1155" height="4102" style="height:1738px" alt="The old Massif website" loading="lazy"></picture></div>
+          <div><h5>After</h5><picture><source type="image/avif" srcset="img/av/massif-web-after-600.avif 600w, img/av/massif-web-after-1154.avif 1154w" sizes="33.96vw"><img src="img/massif/web-after-2.jpg" width="1155" height="4102" style="height:1738px" alt="The redesigned Massif website" loading="lazy"></picture></div>
         </div>
       </section>
       <section class="hx-sec">
@@ -473,16 +475,16 @@
         <div class="hx-stack" style="gap:20px">
           <div class="hx-head2"><h4 class="hx-h4">Starting point — barcode-based gift cards</h4></div>
           <div class="hx-stack" style="gap:32px">
-            <img class="hx-shot" src="img/yay/start-web.jpg" width="2000" height="1181" style="height:590.1px" alt="The original YAY web app" loading="lazy">
-            <img class="hx-shot" src="img/yay/start-phones.jpg" width="2000" height="810" style="height:404.8px" alt="The original YAY mobile app" loading="lazy">
+            <picture><source type="image/avif" srcset="img/av/yay-start-web-1000.avif 1000w, img/av/yay-start-web-2000.avif 2000w" sizes="69.44vw"><img class="hx-shot" src="img/yay/start-web.jpg" width="2000" height="1181" style="height:590.1px" alt="The original YAY web app" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="img/av/yay-start-phones-1000.avif 1000w, img/av/yay-start-phones-2000.avif 2000w, img/av/yay-start-phones-2500.avif 2500w" sizes="69.44vw"><img class="hx-shot" src="img/yay/start-phones.jpg" width="2000" height="810" style="height:404.8px" alt="The original YAY mobile app" loading="lazy"></picture>
           </div>
         </div>
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Mobile app 1.0</h4><p class="hx-p16">One card for all YAY partner merchants</p></div>
         <div class="hx-stack" style="gap:20px">
-          <img class="hx-shot" src="img/yay/m1-row1.jpg" width="2000" height="807" style="height:403.1px" alt="Mobile app 1.0: card, gifts and brands" loading="lazy">
-          <img class="hx-shot" src="img/yay/m1-row2.jpg" width="2000" height="807" style="height:403.1px" alt="Mobile app 1.0: sending a gift" loading="lazy">
+          <picture><source type="image/avif" srcset="img/av/yay-m1-row1-1000.avif 1000w, img/av/yay-m1-row1-2000.avif 2000w, img/av/yay-m1-row1-2500.avif 2500w" sizes="69.44vw"><img class="hx-shot" src="img/yay/m1-row1.jpg" width="2000" height="807" style="height:403.1px" alt="Mobile app 1.0: card, gifts and brands" loading="lazy"></picture>
+          <picture><source type="image/avif" srcset="img/av/yay-m1-row2-1000.avif 1000w, img/av/yay-m1-row2-2000.avif 2000w, img/av/yay-m1-row2-3000.avif 3000w" sizes="69.44vw"><img class="hx-shot" src="img/yay/m1-row2.jpg" width="2000" height="807" style="height:403.1px" alt="Mobile app 1.0: sending a gift" loading="lazy"></picture>
         </div>
       </section>
       <section class="hx-sec">
@@ -491,7 +493,7 @@
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Mobile app 2.0</h4><p class="hx-p16">One card accepted worldwide</p></div>
-        <img class="hx-shot" src="img/yay/m2-row.jpg" width="2000" height="812" style="height:405.9px" alt="Mobile app 2.0: a virtual Visa card" loading="lazy">
+        <picture><source type="image/avif" srcset="img/av/yay-m2-row-1000.avif 1000w, img/av/yay-m2-row-2000.avif 2000w, img/av/yay-m2-row-3000.avif 3000w" sizes="69.44vw"><img class="hx-shot" src="img/yay/m2-row.jpg" width="2000" height="812" style="height:405.9px" alt="Mobile app 2.0: a virtual Visa card" loading="lazy"></picture>
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Web app 2.0</h4><p class="hx-p16">More control over teams, budgets and permissions (Company admin, Team Manager, Sender user roles)</p></div>
@@ -506,19 +508,19 @@
           <div class="hx-head2"><h4 class="hx-h4">2 new products built with YAY’s technology</h4></div>
           <div class="hx-stack" style="gap:20px">
             <p class="hx-p16">Health spending (HSA/FSA) management platform</p>
-            <img class="hx-shot" src="img/yay/hsa-web.jpg" width="2000" height="1181" style="height:590.4px" alt="Health spending platform: web app" loading="lazy">
-            <img class="hx-shot" src="img/yay/hsa-phones.jpg" width="2000" height="806" style="height:402.6px" alt="Health spending platform: mobile app" loading="lazy">
+            <picture><source type="image/avif" srcset="img/av/yay-hsa-web-1000.avif 1000w, img/av/yay-hsa-web-2000.avif 2000w, img/av/yay-hsa-web-2280.avif 2280w" sizes="69.44vw"><img class="hx-shot" src="img/yay/hsa-web.jpg" width="2000" height="1181" style="height:590.4px" alt="Health spending platform: web app" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="img/av/yay-hsa-phones-1000.avif 1000w, img/av/yay-hsa-phones-2000.avif 2000w, img/av/yay-hsa-phones-2280.avif 2280w" sizes="69.44vw"><img class="hx-shot" src="img/yay/hsa-phones.jpg" width="2000" height="806" style="height:402.6px" alt="Health spending platform: mobile app" loading="lazy"></picture>
           </div>
         </div>
         <div class="hx-stack" style="gap:20px">
           <p class="hx-p16">E-git card platform for Icelandic shopping centre</p>
-          <img class="hx-shot" src="img/yay/mall-web.jpg" width="2000" height="1181" style="height:590.3px" alt="Gift card platform for a shopping centre" loading="lazy">
+          <picture><source type="image/avif" srcset="img/av/yay-mall-web-1000.avif 1000w, img/av/yay-mall-web-2000.avif 2000w, img/av/yay-mall-web-2280.avif 2280w" sizes="69.44vw"><img class="hx-shot" src="img/yay/mall-web.jpg" width="2000" height="1181" style="height:590.3px" alt="Gift card platform for a shopping centre" loading="lazy"></picture>
         </div>
       </section>
       <section class="hx-sec">
         <div class="hx-head2"><h4 class="hx-h4">Website 2.0 — repositioning to YAY Payments</h4></div>
-        <img class="hx-shot" src="img/yay/site-menu.jpg" width="2000" height="1250" style="height:625px" alt="YAY Payments website menu" loading="lazy">
-        <img class="hx-shot" src="img/yay/site-pages.jpg" width="2000" height="2943" style="height:1471.3px" alt="YAY Payments website pages" loading="lazy">
+        <picture><source type="image/avif" srcset="img/av/yay-site-menu-1000.avif 1000w, img/av/yay-site-menu-2000.avif 2000w, img/av/yay-site-menu-2280.avif 2280w" sizes="69.44vw"><img class="hx-shot" src="img/yay/site-menu.jpg" width="2000" height="1250" style="height:625px" alt="YAY Payments website menu" loading="lazy"></picture>
+        <picture><source type="image/avif" srcset="img/av/yay-site-pages2-1000.avif 1000w, img/av/yay-site-pages2-2000.avif 2000w" sizes="69.44vw"><img class="hx-shot" src="img/yay/site-pages-2.jpg" width="2000" height="2918" style="height:1459px" alt="YAY Payments website pages" loading="lazy"></picture>
       </section>
       <section class="hx-sec">
         <h2 class="hx-lbl">04  Outcomes and learnings</h2>
@@ -564,7 +566,7 @@
           </dl>
         </div>
       </header>
-      <img class="hx-hero" src="img/heima/hero-2.jpg" width="2000" height="1116" alt="A father vacuuming the living room while his son watches from the sofa">
+      <picture><source type="image/avif" srcset="img/av/heima-hero-1000.avif 1000w, img/av/heima-hero-2000.avif 2000w" sizes="69.44vw"><img class="hx-hero" src="img/heima/hero-2.jpg" width="2000" height="1116" alt="A father vacuuming the living room while his son watches from the sofa"></picture>
       <section class="hx-sec">
         <h2 class="hx-lbl">02 The challenge</h2>
         <p class="hx-st"><span>Making household tasks</span><mark>easier to manage and track</mark></p>
@@ -583,23 +585,23 @@
         <div class="hx-subs">
           <div class="hx-sub"><h4>Before — the original app</h4>
             <div class="hx-fig">
-              <div class="hx-phones"><img src="img/heima/before-1.png" width="540" height="1171" alt="Original home screen" loading="lazy"><img src="img/heima/before-2.png" width="540" height="1171" alt="Original task list" loading="lazy"><img class="short" src="img/heima/before-3.png" width="540" height="1168" alt="Original screen" loading="lazy"><img src="img/heima/before-4.png" width="540" height="1171" alt="Original child screen" loading="lazy"></div>
+              <div class="hx-phones"><picture><source type="image/avif" srcset="img/av/heima-before-1.avif"><img src="img/heima/before-1.png" width="540" height="1171" alt="Original home screen" loading="lazy"></picture><picture><source type="image/avif" srcset="img/av/heima-before-2.avif"><img src="img/heima/before-2.png" width="540" height="1171" alt="Original task list" loading="lazy"></picture><picture><source type="image/avif" srcset="img/av/heima-before-3.avif"><img class="short" src="img/heima/before-3.png" width="540" height="1168" alt="Original screen" loading="lazy"></picture><picture><source type="image/avif" srcset="img/av/heima-before-4.avif"><img src="img/heima/before-4.png" width="540" height="1171" alt="Original child screen" loading="lazy"></picture></div>
               <p class="hx-cap">The original interface made it difficult to understand task progress, ownership and frequency at a glance.</p>
             </div>
           </div>
           <div class="hx-sub"><h4>Research — 10 participants</h4>
             <div class="hx-res">
-              <div class="hx-crop" style="width:512.404px;height:695.534px"><img src="img/heima/research-1.png" alt="Research notes" loading="lazy" style="height:100.06%;left:-6.31%;top:0;width:112.59%"></div>
+              <div class="hx-crop" style="width:512.404px;height:695.534px"><picture><source type="image/avif" srcset="img/av/heima-research-1.avif"><img src="img/heima/research-1.png" alt="Research notes" loading="lazy" style="height:100.06%;left:-6.31%;top:0;width:112.59%"></picture></div>
               <div class="hx-res-r">
-                <div class="hx-crop" style="aspect-ratio:585/184"><img src="img/heima/research-2.png" alt="" loading="lazy" style="height:117.95%;left:-.02%;top:-17.93%;width:100.02%"></div>
-                <div class="hx-crop" style="aspect-ratio:585/300"><img src="img/heima/research-3.png" alt="" loading="lazy" style="height:111.28%;left:-.02%;top:-11.32%;width:100.02%"></div>
-                <div class="hx-crop" style="aspect-ratio:1664/982"><img src="img/heima/research-4.png" alt="" loading="lazy" style="inset:0;width:100%;height:100%;object-fit:cover"></div>
+                <div class="hx-crop" style="aspect-ratio:585/184"><picture><source type="image/avif" srcset="img/av/heima-research-2.avif"><img src="img/heima/research-2.png" alt="" loading="lazy" style="height:117.95%;left:-.02%;top:-17.93%;width:100.02%"></picture></div>
+                <div class="hx-crop" style="aspect-ratio:585/300"><picture><source type="image/avif" srcset="img/av/heima-research-3.avif"><img src="img/heima/research-3.png" alt="" loading="lazy" style="height:111.28%;left:-.02%;top:-11.32%;width:100.02%"></picture></div>
+                <div class="hx-crop" style="aspect-ratio:1664/982"><picture><source type="image/avif" srcset="img/av/heima-research-4.avif"><img src="img/heima/research-4.png" alt="" loading="lazy" style="inset:0;width:100%;height:100%;object-fit:cover"></picture></div>
               </div>
             </div>
           </div>
           <div class="hx-sub"><h4>After — the redesigned experience</h4>
             <div class="hx-fig">
-              <div class="hx-phones mid"><img src="img/heima/after-1.png" width="540" height="1171" alt="Redesigned home screen" loading="lazy"><img src="img/heima/after-2.png" width="540" height="1171" alt="Filter options" loading="lazy"><img src="img/heima/after-3.png" width="540" height="1171" alt="Filter options" loading="lazy"><img src="img/heima/after-4.png" width="540" height="1171" alt="Filter options" loading="lazy"></div>
+              <div class="hx-phones mid"><picture><source type="image/avif" srcset="img/av/heima-after-1.avif"><img src="img/heima/after-1.png" width="540" height="1171" alt="Redesigned home screen" loading="lazy"></picture><picture><source type="image/avif" srcset="img/av/heima-after-2.avif"><img src="img/heima/after-2.png" width="540" height="1171" alt="Filter options" loading="lazy"></picture><picture><source type="image/avif" srcset="img/av/heima-after-3.avif"><img src="img/heima/after-3.png" width="540" height="1171" alt="Filter options" loading="lazy"></picture><picture><source type="image/avif" srcset="img/av/heima-after-4.avif"><img src="img/heima/after-4.png" width="540" height="1171" alt="Filter options" loading="lazy"></picture></div>
               <div class="hx-p">
                 <p>Based on the findings, I redesigned the agreed-upon areas of the app, prioritising improvements within the available timeframe.</p>
                 <p>&#8203;</p>
@@ -648,11 +650,11 @@ const SCREENS = {
   wh: { hs: [['ch', 606, 575.5, 229, 50, 'See project details']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
   /* Massif: exported from the Test frame copy (no logo in the header), trimmed to its content */
-  cm: { h: 16106 / 1.5, strips: 6, navy: 10173.06, html: true, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
-        hs: [['cy', 220, 10566.06, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 10565.06, 179, 56, 'Back to all work', 'outline-navy']] },
+  cm: { h: 11233.01, strips: 6, navy: 10669.01, html: true, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
+        hs: [['cy', 220, 11062.01, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 11061.01, 179, 56, 'Back to all work', 'outline-navy']] },
   /* YAY and Heima: same new layout as Massif (paper #f5f1ea, dark "Next project" section at the end) */
-  cy: { h: 19729 / 1.5, strips: 7, navy: 12588.46, html: true,
-        hs: [['ch', 220, 12981.46, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12980.46, 179, 56, 'Back to all work', 'outline-navy']] },
+  cy: { h: 13140.12, strips: 7, navy: 12576.12, html: true,
+        hs: [['ch', 220, 12969.12, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12968.12, 179, 56, 'Back to all work', 'outline-navy']] },
   ch: { h: 9034 / 1.5, strips: 4, navy: 5458.13, html: true, /* live HTML; ?case=img shows the image strips */
         hs: [['cm', 220, 5851.13, 267, 54, 'View Massif case study', 'photo'], ['wm', 503, 5850.13, 179, 56, 'Back to all work', 'outline-navy']] }
 };
@@ -714,6 +716,7 @@ for (const [k, s] of Object.entries(SCREENS)) {
 
 /* Massif carousels: slides exported from the Figma components, copy from the "Copy — Massif carousels" frame.
    y = top of the carousel in the Figma frame, h = visible height, row = top of the caption row. */
+const AVW = {'browse-1': 2280, 'browse-2': 2280, 'nav-1': 2885, 'nav-2': 2885, 'nav-3': 2885, 'nav-4': 2885, 'search-1': 2280, 'search-2': 2885, 'search-3': 2280, 'search-4': 2280, 'ytp-1': 2274, 'ytp-2': 2274, 'yw1-1': 2885, 'yw1-2': 2885, 'yw1-3': 2885, 'yw1-4': 2885, 'yw2-1': 2280, 'yw2-2': 2280, 'yw2-3': 2280, 'yw2-4': 2280};
 const CAROUSELS = { cm: [
   { y: 2512.89, h: 590, w: 1000, row: 3122.89, slides: [
     ['nav-1', 'All projects', 'Projects sit at the top of the primary sidebar, as the centre of users’ work.'],
@@ -757,7 +760,7 @@ for (const [k, list] of Object.entries(CAROUSELS)) {
     Object.assign(el.style, { left: (1440 - W) / 2 / 1440 * 100 + '%', top: c.y / H * 100 + '%' }); el.style.setProperty('--w', W + 'px');
     el.innerHTML = `
       <div class="car-vp" style="height:${c.h}px"><div class="car-track">${c.slides.map((s, i) =>
-        `<img src="img/car/${s[0]}.jpg?v=13" alt="${s[1]}" width="${W}" height="${c.h}" loading="lazy" decoding="async"${i ? ' aria-hidden="true"' : ''}>`).join('')}</div></div>
+        `<picture${i ? ' aria-hidden="true"' : ''}><source type="image/avif" srcset="${[1000, 2000, AVW[s[0]]].filter(Boolean).map(w => `img/av/car-${s[0]}-${w}.avif ${w}w`).join(', ')}" sizes="69.44vw"><img src="img/car/${s[0]}.jpg?v=13" alt="${s[1]}" width="${W}" height="${c.h}" loading="lazy" decoding="async"></picture>`).join('')}</div></div>
       <div class="car-row" style="margin-top:${c.row - c.y - c.h}px">
         <div class="car-cap" aria-live="polite"><div class="car-title"></div><div class="car-text"></div></div>
         <div class="car-ctrl">
