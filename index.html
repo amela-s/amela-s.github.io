@@ -19,7 +19,7 @@
           /* button hover: same tone, slightly lighter / darker, a small lift and a soft shadow */
           --ease: .25s ease-in-out; --lift: translateY(-3px); --press: translateY(-1px);
           --navy-hover: #1c2358;                                   /* navy, HSL lightness 10 % → 23 % */
-          --shadow-light: 0 8px 18px -8px rgba(5, 9, 45, .28);
+          --shadow-light: 0 8px 18px -8px rgba(23, 36, 27, .28);
           --shadow-photo: 0 10px 24px -6px rgba(0, 0, 0, .45); }
   html, body { height: 100%; }
   body { margin: 0; background: var(--navy); overflow: hidden; }
@@ -47,14 +47,14 @@
   /* back to top: fixed bottom-right, fades in once the reader is 300 px into the project details.
      Hidden = also out of the Tab order and the accessibility tree (visibility), shown = a normal focusable button */
   .totop { position: fixed; z-index: 3; right: 72px; bottom: 72px; width: 52px; height: 52px; border: 0; border-radius: 999px;
-           background: #05092d; color: #fff; font: 500 20px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer;
+           background: #17241b; color: #fff; font: 500 20px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer;
            opacity: 0; visibility: hidden; transform: translateY(8px);
            transition: opacity .3s ease, transform var(--ease), background-color var(--ease), box-shadow var(--ease), visibility 0s linear .3s; }
   .totop.on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform var(--ease), background-color var(--ease), box-shadow var(--ease), visibility 0s; }
   .intro:focus { outline: none; }
-  .totop.on:hover, .totop.on:focus-visible { background: var(--navy-hover); transform: var(--lift); }
+  .totop.on:hover, .totop.on:focus-visible { background: #26382b; transform: var(--lift); }
   .totop.on:active { transform: var(--press); box-shadow: none; }
-  .totop:focus-visible { outline: 2px solid #05092d; outline-offset: 3px; }
+  .totop:focus-visible { outline: 2px solid #17241b; outline-offset: 3px; }
   /* hidden again when the reader stops scrolling for a while (same timer as the signature) */
   /* .end: also hidden while the dark "Next project" section is on screen (it has its own way out) */
   .totop.on.idle, .totop.on.end { opacity: 0; visibility: hidden; transform: translateY(8px);
@@ -78,7 +78,7 @@
   .page { position: relative; width: 100%; max-width: var(--page-max, 1440px); margin: 0 auto; }
   .page img { display: block; width: 100%; height: auto; }
   .case .sig { position: fixed; z-index: 3; left: 72px; top: 72px; width: 36px; height: 93px;
-         background: #05092d; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat;
+         background: #17241b; -webkit-mask: url("img/signature.png") center / contain no-repeat; mask: url("img/signature.png") center / contain no-repeat;
          opacity: .5; transition: opacity .25s, transform .25s; }
   /* signature as in Figma: 50 % ink, fixed while scrolling; full strength on hover */
   .case .sig:hover, .case .sig:focus-visible { opacity: 1; }
@@ -104,15 +104,15 @@
   .btn:active .face { transform: var(--press); box-shadow: none; }
   .btn:focus-visible { outline: none; }
   /* dark (primary, on paper): navy gets a touch lighter, darker shadow */
-  .btn.dark .face { background: #05092d; color: #fff; }
-  .btn.dark:hover .face, .btn.dark:focus-visible .face { background: var(--navy-hover); }
+  .btn.dark .face { background: #17241b; color: #fff; }
+  .btn.dark:hover .face, .btn.dark:focus-visible .face { background: #26382b; }
   /* light outline (secondary, on paper): on hover the stroke goes, a faint navy tint and a light shadow take its place */
-  .btn.outline .face { border: calc(1 * var(--u)) solid rgba(5, 9, 45, .35); color: #05092d; background: var(--paper); }
+  .btn.outline .face { border: calc(1 * var(--u)) solid rgba(23, 36, 27, .35); color: #17241b; background: var(--paper); }
   .btn.outline:hover .face, .btn.outline:focus-visible .face { background: #ebe8e5; border-color: transparent; box-shadow: var(--shadow-light); }
   /* white on a photo: slightly darker white, deeper shadow so it reads against the image */
-  .btn.photo .face { background: #fff; color: #05092d; }
-  .btn.photo:hover .face, .btn.photo:focus-visible .face { background: #eef0f6; box-shadow: var(--shadow-photo); }
-  .btn:focus-visible .face { outline: 2px solid #05092d; outline-offset: 3px; }
+  .btn.photo .face { background: #fff; color: #17241b; }
+  .btn.photo:hover .face, .btn.photo:focus-visible .face { background: #eef1ed; box-shadow: var(--shadow-photo); }
+  .btn:focus-visible .face { outline: 2px solid #17241b; outline-offset: 3px; }
   .btn.photo:focus-visible .face { outline-color: #fff; }
   /* project pages (new Figma): lighter paper, smaller carousel arrows, dark "Next project" section */
   .joined { --paper: #f5f1ea; } /* = Figma frame fill */
@@ -123,15 +123,15 @@
   .page .btn.photo, .page .btn.outline-navy { background: #05092d; box-shadow: 0 0 0 3px #05092d; }
   /* white outline on navy (secondary): on hover a faint white tint replaces the stroke */
   .btn.outline-navy .face { border: calc(1 * var(--u)) solid rgba(255, 255, 255, .35); color: #fff; background: #05092d; }
-  .btn.outline-navy:hover .face, .btn.outline-navy:focus-visible .face { background: #1c2358; border-color: transparent; }
+  .btn.outline-navy:hover .face, .btn.outline-navy:focus-visible .face { background: #26382b; border-color: transparent; }
   .btn.outline-navy:focus-visible .face { outline-color: #fff; }
   /* Heima as live HTML (trial): laid out at the Figma width of 1440 and scaled with zoom (set in JS), so text stays sharp */
-  .hx { width: 1440px; zoom: var(--z, 1); color: #05092d; font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 400; }
+  .hx { width: 1440px; zoom: var(--z, 1); color: #17241b; font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 400; }
   .hx * { box-sizing: border-box; margin: 0; }
   .hx-col { width: 1000px; margin: 0 auto; padding: 96px 0; display: flex; flex-direction: column; gap: 96px; }
   .hx-sec { display: flex; flex-direction: column; gap: 32px; }
   .hx-lbl { font-weight: 500; font-size: 13px; line-height: 20px; letter-spacing: 1.04px; text-transform: uppercase; color: rgba(0,1,13,.55); white-space: pre-wrap; }
-  .hx-p { font-size: 18px; line-height: 28px; color: rgba(5,9,45,.78); }
+  .hx-p { font-size: 18px; line-height: 28px; color: rgba(23,36,27,.78); }
   .hx-head { display: flex; flex-direction: column; gap: 40px; }
   .hx-for { display: flex; flex-direction: column; gap: 12px; }
   .hx-chips { display: flex; gap: 10px; }
@@ -141,31 +141,31 @@
   .hx-facts dd { font-size: 16px; line-height: 24px; }
   .hx .hx-hero { display: block; width: 1000px; height: 557.895px; object-fit: cover; border-radius: 14.035px; }
   .hx-st { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
-  .hx-st mark { background: #2600ff; color: #fff; padding: 0 10px 2px; border-radius: 3px; }
+  .hx-st mark { background: #ffb592; color: #17241b; padding: 0 10px 2px; border-radius: 3px; }
   .hx-cards { display: flex; gap: 20px; }
   .hx-card { flex: 1; background: rgba(255,255,255,.7); border: 1px solid #e5e5e5; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
-  .hx-card b { font-weight: 500; font-size: 14px; line-height: 20px; color: #2600ff; }
+  .hx-card b { font-weight: 500; font-size: 14px; line-height: 20px; color: #2f5d3a; }
   .hx-card h4 { font-weight: 500; font-size: 18px; line-height: 26px; }
-  .hx-card p { font-size: 15px; line-height: 22px; color: rgba(5,9,45,.72); }
+  .hx-card p { font-size: 15px; line-height: 22px; color: rgba(23,36,27,.72); }
   .hx-h3 { font-weight: 500; font-size: 28px; line-height: 36px; }
   .hx-subs { display: flex; flex-direction: column; gap: 96px; }
   .hx-sub { display: flex; flex-direction: column; gap: 32px; }
   .hx-sub h4 { position: relative; padding-left: 20px; font-weight: 500; font-size: 18px; line-height: 28px; text-box: trim-both cap alphabetic; }
-  .hx-sub h4::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 1px; background: #2600ff; }
+  .hx-sub h4::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 1px; background: #2f5d3a; }
   @supports not (text-box: trim-both cap alphabetic) { .hx-sub h4 { line-height: 13px; } }
   .hx-fig { display: flex; flex-direction: column; gap: 20px; }
   .hx-phones { display: flex; gap: 17.544px; align-items: flex-start; }
   .hx-phones.mid { height: 517.544px; align-items: center; }
   .hx-phones img { display: block; width: 236.842px; height: 513.158px; object-fit: cover; border: .877px solid rgba(0,0,0,.12); border-radius: 21.053px; }
   .hx-phones img.short { height: 512.281px; }
-  .hx-cap { font-size: 16px; line-height: 24px; color: rgba(5,9,45,.78); width: 849px; }
+  .hx-cap { font-size: 16px; line-height: 24px; color: rgba(23,36,27,.78); width: 849px; }
   .hx-res { display: flex; gap: 7.758px; align-items: flex-start; }
   .hx-crop { position: relative; overflow: hidden; }
   .hx-crop img { position: absolute; display: block; max-width: none; }
   .hx-res-r { width: 479.838px; display: flex; flex-direction: column; gap: 7.653px; }
   .hx-list { padding-left: 27px; }
   .hx-list li { list-style: disc; }
-  .hx-list strong { font-weight: 600; color: #05092d; }
+  .hx-list strong { font-weight: 600; color: #17241b; }
   .hx-stats { height: 180px; display: flex; background: rgba(255,255,255,.7); border: 1px solid #e5e5e5; border-radius: 20px; padding: 8px 0; }
   .hx-stat { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 20px 28px; }
   .hx-stat + .hx-stat { border-left: 1px solid #e5e5e5; }
@@ -180,6 +180,7 @@
   .hx-next { position: relative; height: 564px; padding: 120px 220px; background: #05092d; color: #fff;
              box-shadow: 0 0 0 100vmax #05092d; clip-path: inset(0 -100vmax -2px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
   .hx-next .hx-nl { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .hx-next .hx-st mark { background: #ffd24c; color: #17241b; }
   .hx-next .hx-st { font-size: 36px; line-height: 44px; letter-spacing: -.36px; }
   .hx-next img { width: 252px; height: 70px; }
   .hx-next .hx-logo-yay { width: 178.499px; }
@@ -188,22 +189,22 @@
   /* section headings without the cap trim (28 px tall, as in Figma) */
   .hx-head2 { display: flex; flex-direction: column; gap: 4px; }
   .hx-h4 { position: relative; padding-left: 20px; font-weight: 500; font-size: 18px; line-height: 28px; }
-  .hx-h4::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 1px; background: #2600ff; }
-  .hx-p16 { font-size: 16px; line-height: 24px; color: rgba(5,9,45,.78); }
+  .hx-h4::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 1px; background: #2f5d3a; }
+  .hx-p16 { font-size: 16px; line-height: 24px; color: rgba(23,36,27,.78); }
   .hx-p16 strong { font-weight: 600; }
   .hx .hx-shot { display: block; width: 1000px; object-fit: cover; }
   .hx-slot { height: 662px; }
   .hx-cmp { display: flex; gap: 22.796px; }
   .hx-cmp > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-  .hx-cmp h5 { font-weight: 500; font-size: 16px; line-height: 28px; color: rgba(5,9,45,.6); }
+  .hx-cmp h5 { font-weight: 500; font-size: 16px; line-height: 28px; color: rgba(23,36,27,.6); }
   .hx .hx-cmp img { display: block; width: 488.602px; }
   .car.inflow { position: relative; left: auto !important; top: auto !important; transform: none !important; }
   .hx-acts { display: flex; align-items: center; gap: 16px; padding-top: 16px; }
   .hx .btn { position: relative; display: block; --u: 1px; flex: none; }
   .page .hx .btn.photo, .page .hx .btn.outline-navy { background: none; box-shadow: none; }
   /* back to top over the dark section: turns white so it stays visible */
-  .totop.over-navy { background: #fff; color: #05092d; }
-  .totop.over-navy.on:hover, .totop.over-navy.on:focus-visible { background: #eef0f6; }
+  .totop.over-navy { background: #fff; color: #17241b; }
+  .totop.over-navy.on:hover, .totop.over-navy.on:focus-visible { background: #eef1ed; }
   .totop.over-navy:focus-visible { outline-color: #fff; }
   /* first screen: the live "See selected work" rises in with the text, as the baked one did */
   #v-home .btn { opacity: 0; transform: translateY(10px); animation: mrise .9s 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -240,7 +241,7 @@
   @media (prefers-reduced-motion: reduce) {
     .btn:hover .face, .btn:focus-visible .face, .btn:active .face, .totop.on:hover, .totop.on:focus-visible, .car-arrows button:hover { transform: none; } }
   .hot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .case .hot:focus-visible { outline-color: var(--navy); }
+  .case .hot:focus-visible { outline-color: #17241b; }
   /* intro: the e-mail copies the address on click */
   .copy { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
   /* fixed top-right, scaling with the window like the signature */
@@ -253,11 +254,11 @@
   .contact :focus-visible, .copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
   /* phones: the contact links live at the bottom of the phone note only (this rule must come after the one above) */
   @media (max-width: 760px) { .contact { display: none; } }
-  .toast { position: fixed; z-index: 3; right: 72px; top: 146px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--navy);
+  .toast { position: fixed; z-index: 3; right: 72px; top: 146px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #17241b;
            font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events: none; }
   .toast.on { opacity: 1; transform: none; }
   /* carousels on top of the case study images (designed at 1440 px, scaled with the page) */
-  .car { position: absolute; width: var(--w, 1140px); transform-origin: 0 0; background: var(--paper); color: #05092d;
+  .car { position: absolute; width: var(--w, 1140px); transform-origin: 0 0; background: var(--paper); color: #17241b;
          font: 400 16px/24px "Instrument Sans", system-ui, sans-serif; }
   .car-vp { position: relative; overflow: hidden; border-radius: 8px; touch-action: pan-y; }
   .car-track { display: flex; gap: 40px; transition: transform .45s cubic-bezier(.3,.7,.2,1); }
@@ -266,19 +267,19 @@
   .car-row { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; }
   .car-cap { width: 760px; display: flex; flex-direction: column; gap: 4px; }
   .car-title { font-weight: 500; white-space: pre; }
-  .car-text { color: rgba(5, 9, 45, .78); }
+  .car-text { color: rgba(23, 36, 27, .78); }
   .car-ctrl { display: flex; align-items: center; gap: 24px; }
   .car-dots { display: flex; gap: 6px; align-items: center; }
-  .car-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(5, 9, 45, .18); cursor: pointer; transition: width .3s, background .3s; }
-  .car-dots button[aria-current="true"] { width: 20px; background: #2600ff; }
+  .car-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(23, 36, 27, .18); cursor: pointer; transition: width .3s, background .3s; }
+  .car-dots button[aria-current="true"] { width: 20px; background: #2f5d3a; }
   .car-arrows { display: flex; gap: 8px; }
-  .car-arrows button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid transparent; background: #05092d; color: #fff;
+  .car-arrows button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid transparent; background: #17241b; color: #fff;
          font: 500 18px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer;
          transition: background-color var(--ease), color var(--ease), border-color var(--ease), transform var(--ease), box-shadow var(--ease); }
-  .car-arrows button:not(:disabled):hover { background: var(--navy-hover); border-color: transparent; transform: var(--lift); }
+  .car-arrows button:not(:disabled):hover { background: #26382b; border-color: transparent; transform: var(--lift); }
   .car-arrows button:not(:disabled):active { transform: var(--press); box-shadow: none; }
-  .car-arrows button:disabled { background: transparent; border-color: rgba(5, 9, 45, .2); color: rgba(5, 9, 45, .3); cursor: default; }
-  .car button:focus-visible { outline: 2px solid #2600ff; outline-offset: 2px; }
+  .car-arrows button:disabled { background: transparent; border-color: rgba(23, 36, 27, .2); color: rgba(23, 36, 27, .3); cursor: default; }
+  .car button:focus-visible { outline: 2px solid #2f5d3a; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .view, .view.on { transition: none; } }
   /* ---------- phones: only the intro animation and a short note to open the portfolio on a laptop ---------- */
   .mhome { display: none; }
@@ -292,7 +293,7 @@
     .mhome .eyebrow { margin: 0 0 14px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.7); }
     .mhome h1 { margin: 0; font-weight: 500; font-size: min(40px, 8vw); line-height: 1.143; letter-spacing: -.01em; }
     .mhome h1 span { display: block; white-space: nowrap; }
-    .mhome mark { display: inline-block; margin: 2px -10px 2px; padding: 0 10px 2px; background: #2600ff; color: #fff; }
+    .mhome mark { display: inline-block; margin: 2px -10px 2px; padding: 0 10px 2px; background: #ffb592; color: #17241b; }
     .mhome .lead { margin: 20px 0 0; max-width: 30ch; color: rgba(255,255,255,.78); }
     .mhome .copy-block { margin-top: auto; }
     .mhome .mcontact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin: 56px 0 0; position: relative; }
@@ -302,7 +303,7 @@
     /* CV and LinkedIn side by side (44 px tall tap areas, 40 px apart), the email on its own line below */
     .mhome .mlinks { display: flex; gap: 40px; width: 100%; }
     .mhome .mlinks a { padding: 12px 0; }
-    .mhome .mtoast { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #05092d;
+    .mhome .mtoast { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #17241b;
            font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
     .mhome .mtoast.on { opacity: 1; transform: none; }
     /* the text arrives after the light, like on desktop */
@@ -325,7 +326,7 @@
 
 <section class="view on" id="v-home" aria-label="Intro"><a class="fsig" href="#home" aria-label="Home"></a>
   <canvas id="light" aria-hidden="true"></canvas>
-  <div class="stage"><img src="img/home-layer.png?v=13" alt="Hi, I’m Amela — Senior Product Designer. 9+ years in B2B and B2C product design, driven by user insights."></div>
+  <div class="stage"><img src="img/home-layer-c3.png?v=1" alt="Hi, I’m Amela — Senior Product Designer. 9+ years in B2B and B2C product design, driven by user insights."></div>
   <div class="mhome" aria-label="Portfolio note for phones">
     <span class="msig" aria-hidden="true"></span>
     <div class="copy-block">
@@ -341,7 +342,7 @@
   </div>
 </section>
 <section class="view case joined" id="v-cm" aria-label="Massif"><a class="sig hot" href="#home" aria-label="Home"></a>
-  <div class="intro" id="v-wm"><div class="stage"><img src="img/work-massif-fg3.png?v=16" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></div>
+  <div class="intro" id="v-wm"><div class="stage"><img src="img/work-massif-fg5.png?v=1" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></div>
   <div class="page" id="massif-details"><div class="hx">
     <div class="hx-col">
       <header class="hx-head">
@@ -432,7 +433,7 @@
   </div></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 <section class="view case joined" id="v-cy" aria-label="YAY"><a class="sig hot" href="#home" aria-label="Home"></a>
-  <div class="intro" id="v-wy"><div class="stage"><img src="img/work-yay-fg3.png?v=16" alt="YAY: a digital gift card platform connecting people and businesses."></div></div>
+  <div class="intro" id="v-wy"><div class="stage"><img src="img/work-yay-fg5.png?v=1" alt="YAY: a digital gift card platform connecting people and businesses."></div></div>
   <div class="page" id="yay-details"><div class="hx">
     <div class="hx-col">
       <header class="hx-head">
@@ -541,7 +542,7 @@
   </div></div>
   <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 <section class="view case joined" id="v-ch" aria-label="Heima"><a class="sig hot" href="#home" aria-label="Home"></a>
-  <div class="intro" id="v-wh"><div class="stage"><img src="img/work-heima-fg3.png?v=16" alt="Heima: helping families organize household tasks and share responsibilities."></div></div>
+  <div class="intro" id="v-wh"><div class="stage"><img src="img/work-heima-fg5.png?v=1" alt="Heima: helping families organize household tasks and share responsibilities."></div></div>
   <div class="page" id="heima-details"><div class="hx">
     <div class="hx-col">
       <header class="hx-head">
