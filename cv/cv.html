@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amela Sporiš – CV</title>
+<meta name="robots" content="noindex">
+<!-- Source of cv/Amela-Sporis-CV.pdf. Laid out 1:1 from Figma "CV · A · Paper & palette" (node 3310:248034),
+     units = Figma px = PDF points. Regenerate the PDF with Chrome headless (see bottom of file). -->
+<style>
+  /* Instrument Sans (SIL OFL) as local static files: Chrome embeds them as real TrueType text in the PDF
+     (the Google Fonts web fonts ended up as Type3 glyphs, which text extraction / ATS reads badly) */
+  @font-face { font-family: "Instrument Sans"; font-weight: 400; src: url("fonts/InstrumentSans-400.ttf") format("truetype"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 500; src: url("fonts/InstrumentSans-500.ttf") format("truetype"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 600; src: url("fonts/InstrumentSans-600.ttf") format("truetype"); }
+  @page { size: 595pt 842pt; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #ddd; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+         font-family: "Instrument Sans", sans-serif; color: #17241b; font-kerning: normal; }
+  .pg { position: relative; width: 595px; height: 842px; overflow: hidden; background: #f5f1ea; margin: 24px auto;
+        zoom: 1.3333333; /* 1 Figma px = 1 pt in the PDF */ }
+  @media print { body { background: none; } .pg { margin: 0; break-after: page; } .pg:last-child { break-after: auto; } }
+
+  /* text boxes: top-left at the Figma x/y; Figma trims the text box to cap height, so does text-box */
+  .t { position: absolute; margin: 0; padding: 0; text-box: trim-both cap alphabetic; }
+  .nt { text-box: none; }
+  .nw { white-space: nowrap; }
+  .name { font: 600 24px/20px "Instrument Sans"; letter-spacing: .04em; text-transform: uppercase; }
+  .tag  { font: 400 14px/18px "Instrument Sans"; }
+  .sec  { font: 500 10px/20px "Instrument Sans"; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .role { font: 600 10px/14px "Instrument Sans"; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+  .date { font: 600 10px/14px "Instrument Sans"; letter-spacing: .03em; white-space: nowrap; }
+  .sub  { font: 600 10px/14px "Instrument Sans"; letter-spacing: .03em; }
+  .org  { font: 400 10px/14px "Instrument Sans"; }
+  .body { font: 400 9px/14px "Instrument Sans"; color: rgba(23, 36, 27, .78); }
+  .list { font: 400 9px/15px "Instrument Sans"; color: rgba(23, 36, 27, .78); }
+  .contact { color: rgba(23, 36, 27, .624); } /* layer 80 % × text 78 % */
+  .body b { font-weight: 500; color: #17241b; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 1.5px; }
+
+  ul.t { list-style: none; padding-left: 14px; }
+  ul.t li { position: relative; }
+  ul.t li::before { content: "•"; position: absolute; left: -8px; font-size: 6px; }
+
+  .hr { position: absolute; height: 0; border-top: .5px solid rgba(23, 36, 27, .15); }
+  .vr { position: absolute; width: 0; border-left: .5px solid rgba(23, 36, 27, .15); }
+  .sq { position: absolute; width: 6px; height: 6px; border-radius: 1px; background: #2f5d3a; }
+  /* circles as one SVG per page: a CSS circle hanging over the page edge gets re-rounded by Chrome's print fragmentation */
+  .deco { position: absolute; left: 0; top: 0; width: 595px; height: 842px; }
+</style>
+</head>
+<body>
+
+<!-- ───────── Page 1 ───────── -->
+<section class="pg">
+  <svg class="deco" viewBox="0 0 595 842" aria-hidden="true"><circle cx="8" cy="8" r="61" fill="#ffb592"/><circle cx="614.5" cy="146.5" r="50.5" fill="#ffd24c"/><circle cx="470.5" cy="859.5" r="74.5" fill="#2f5d3a" fill-opacity=".6"/></svg>
+  <h1 class="t name" style="left:50px;top:80px;width:495px">Amela Sporiš</h1>
+  <p class="t tag" style="left:50px;top:109px;width:495px">Senior digital product designer with a strong interest in UX research,<br>service design, ethical design, and exploring human creativity</p>
+
+  <h2 class="t sec" style="left:50px;top:163px">Profile</h2>
+  <div class="hr" style="left:50px;top:178px;width:314px"></div>
+  <p class="t body" style="left:50px;top:194px;width:314px">Senior digital product designer with 9+ years of experience designing B2B and B2C digital products across different industries. My approach combines product thinking and user-centered design, with a strong focus on understanding user needs through interviews, usability testing, and qualitative analysis. I'm also passionate about exploring human creativity in all its forms. I find it fascinating how what we explore, create, and experience shapes how we see the world, influences our well-being, and helps us navigate everyday challenges.</p>
+  <p class="t body" style="left:50px;top:314px;width:314px">Projects worked on: <b><a href="https://amela-s.github.io/#wy">YAY Moments</a> · <a href="https://amela-s.github.io/#wm">Massif Network</a> · <a href="https://amela-s.github.io/#wh">Heima</a> · <a href="https://play.google.com/store/apps/details?id=is.skreppa&amp;hl=en">Skreppa</a> · <a href="https://www.resonate.digital/work/caterham-school/">Caterham School</a> · Emil Frey · Napster</b></p>
+
+  <h2 class="t sec" style="left:50px;top:366px">Experience</h2>
+  <div class="hr" style="left:50px;top:381px;width:314px"></div>
+  <div class="vr" style="left:53px;top:408px;height:186px"></div>
+  <div class="sq" style="left:50px;top:405px"></div>
+  <h3 class="t role" style="left:68px;top:405.5px">Senior Product Designer</h3>
+  <div class="vr" style="left:251px;top:405px;height:8px"></div>
+  <p class="t date" style="left:259px;top:405.5px">Dec 2022 – Aug 2026</p>
+  <p class="t org" style="left:68px;top:421px">Resonate Digital</p>
+  <p class="t body nt" style="left:68px;top:440px;width:296px">At Resonate, I worked across a range of digital products, contributing to product development, redesigns, and product pivots, with a focus on understanding user needs and validating design decisions.</p>
+  <ul class="t body nt" style="left:68px;top:490px;width:296px">
+    <li>Led design work across web and mobile products, from individual user flows to broader product experiences</li>
+    <li>Collaborated closely with product managers and clients to explore problems, shape solutions, and improve product experiences</li>
+    <li>Conducted usability testing and used research findings to refine solutions and inform design decisions</li>
+  </ul>
+  <div class="sq" style="left:50px;top:591px"></div>
+  <h3 class="t role" style="left:68px;top:590.5px">Senior Product Designer</h3>
+  <div class="vr" style="left:251px;top:590px;height:8px"></div>
+  <p class="t date" style="left:259px;top:590.5px">Mar 2020 – Nov 2022</p>
+  <p class="t org" style="left:68px;top:606px">FIVE, an Endava company</p>
+  <p class="t body nt" style="left:68px;top:625px;width:296px">At FIVE, I worked long-term on Napster, an international music streaming platform, across web and mobile apps and its public-facing website.</p>
+  <ul class="t body nt" style="left:68px;top:675px;width:296px">
+    <li>Collaborated with product owners, designers, developers, and stakeholders throughout continuous product development</li>
+    <li>Balanced user needs and business priorities, advocating for UX research to inform product decisions</li>
+    <li>Mentored two junior designers through Endava's career coaching program, supporting their professional development</li>
+  </ul>
+
+  <h2 class="t sec" style="left:396px;top:163px">Contact</h2>
+  <div class="hr" style="left:396px;top:178px;width:149px"></div>
+  <p class="t list contact" style="left:396px;top:194px;width:149px">Đuretki 2, Zagreb, Croatia<br>+385 99 809 2488<br><a href="mailto:amela.sporis@gmail.com">amela.sporis@gmail.com</a><br><a href="https://www.linkedin.com/in/amela-sporis/">linkedin.com/in/amela-sporis</a></p>
+
+  <h2 class="t sec" style="left:396px;top:269px">Key skills</h2>
+  <div class="hr" style="left:396px;top:284px;width:149px"></div>
+  <h3 class="t sub" style="left:396px;top:300px;width:149px">UX &amp; Product design</h3>
+  <p class="t list nt" style="left:396px;top:315px;width:149px">Product design<br>Product thinking<br>User flows<br>Information architecture<br>Interaction design<br>Prototyping<br>UI &amp; responsive design<br>Design systems</p>
+  <h3 class="t sub" style="left:396px;top:451px;width:149px">Research</h3>
+  <p class="t list nt" style="left:396px;top:466px;width:149px">User research<br>User interviews<br>Usability testing<br>Qualitative analysis<br>Research synthesis</p>
+  <h3 class="t sub" style="left:396px;top:557px;width:149px">Collaboration</h3>
+  <p class="t list nt" style="left:396px;top:572px;width:149px">Cross-functional collaboration<br>Stakeholder communication<br>Mentorship</p>
+
+  <h2 class="t sec" style="left:396px;top:641px">Tools</h2>
+  <div class="hr" style="left:396px;top:656px;width:149px"></div>
+  <p class="t list nt" style="left:396px;top:668px;width:149px">Figma (Design, FigJam, Make), Sketch, Adobe Creative Suite, Spline, ChatGPT, Claude</p>
+</section>
+
+<!-- ───────── Page 2 ───────── -->
+<section class="pg">
+  <svg class="deco" viewBox="0 0 595 842" aria-hidden="true"><circle cx="8" cy="8" r="61" fill="#ffb592"/><circle cx="614.5" cy="146.5" r="50.5" fill="#ffd24c"/><circle cx="470.5" cy="859.5" r="74.5" fill="#2f5d3a" fill-opacity=".6"/></svg>
+  <p class="t name" style="left:50px;top:80px;width:495px" aria-hidden="true">Amela Sporiš</p>
+  <p class="t tag" style="left:50px;top:109px;width:495px" aria-hidden="true">Senior digital product designer with a strong interest in UX research,<br>service design, ethical design, and exploring human creativity</p>
+
+  <h2 class="t sec" style="left:50px;top:169px">Experience</h2>
+  <div class="hr" style="left:50px;top:184px;width:314px"></div>
+  <div class="vr" style="left:53px;top:211px;height:372px"></div>
+
+  <div class="sq" style="left:50px;top:208px"></div>
+  <h3 class="t role" style="left:68px;top:208.5px">Senior UX/UI Designer</h3>
+  <div class="vr" style="left:256px;top:208px;height:8px"></div>
+  <p class="t date" style="left:264px;top:208.5px">Jun 2017 – Feb 2020</p>
+  <p class="t org" style="left:68px;top:224px">Cinnamon Agency</p>
+  <p class="t body nt" style="left:68px;top:243px;width:296px">At Cinnamon, I worked across a range of web and mobile products, taking increasing ownership of projects and contributing to the team's UX practices.</p>
+  <ul class="t body nt" style="left:68px;top:293px;width:296px">
+    <li>Designed web, web app, and mobile products from initial client discussions through final design and delivery</li>
+    <li><span class="nw">Managed complex, UX-heavy projects with increasing independence</span><br>and direct client communication</li>
+    <li>Contributed to improving UX processes and mentored junior designers</li>
+  </ul>
+
+  <div class="sq" style="left:50px;top:394px"></div>
+  <h3 class="t role" style="left:68px;top:393.5px">Web Designer</h3>
+  <div class="vr" style="left:258px;top:393px;height:8px"></div>
+  <p class="t date" style="left:266px;top:393.5px">Oct 2016 – Jun 2017</p>
+  <p class="t org" style="left:68px;top:409px">Self-employed</p>
+  <p class="t body nt" style="left:68px;top:428px;width:296px">Worked directly with clients on web and branding projects, from understanding their needs and developing concepts to designing and delivering digital and print materials.</p>
+
+  <div class="sq" style="left:50px;top:487px"></div>
+  <h3 class="t role" style="left:68px;top:486.5px">Web &amp; Graphic Designer</h3>
+  <div class="vr" style="left:256px;top:486px;height:8px"></div>
+  <p class="t date" style="left:264px;top:486.5px">Sep 2015 – Oct 2016</p>
+  <p class="t org" style="left:68px;top:502px">3U1 Media</p>
+  <p class="t body nt" style="left:68px;top:521px;width:296px">Worked on web and graphic design projects, from initial planning and wireframing through visual design and collaboration with developers to final delivery.</p>
+
+  <div class="sq" style="left:50px;top:580px"></div>
+  <h3 class="t role" style="left:68px;top:579.5px">Graphic Designer</h3>
+  <div class="vr" style="left:261px;top:579px;height:8px"></div>
+  <p class="t date" style="left:269px;top:579.5px">Jul 2013 – Sep 2015</p>
+  <p class="t org" style="left:68px;top:595px">Self-employed</p>
+  <p class="t body nt" style="left:68px;top:614px;width:296px">Worked directly with clients on branding projects, developing visual identities and print materials, including business cards, signage, price lists, flyers, and gift certificates.</p>
+
+  <h2 class="t sec" style="left:396px;top:169px">Recent workshops</h2>
+  <div class="hr" style="left:396px;top:184px;width:149px"></div>
+  <h3 class="t sub" style="left:396px;top:208px;width:149px">The Future Workshop (Taikonauten)</h3>
+  <p class="t org nt" style="left:396px;top:237px">1 day, 2026</p>
+  <h3 class="t sub" style="left:396px;top:267px;width:149px">Designing for complex UIs (Vitaly Friedman)</h3>
+  <p class="t org nt" style="left:396px;top:296px">1 day, 2024</p>
+  <h3 class="t sub" style="left:396px;top:326px;width:149px">Supercharging the Discovery Phase (Supercharge Design)</h3>
+  <p class="t org nt" style="left:396px;top:355px">1 day, 2023</p>
+  <h3 class="t sub" style="left:396px;top:385px;width:149px">Design Sprint<br>(Ross Chapman)</h3>
+  <p class="t org" style="left:396px;top:414px">2 days, 2019</p>
+</section>
+
+<!-- ───────── Page 3 ───────── -->
+<section class="pg">
+  <svg class="deco" viewBox="0 0 595 842" aria-hidden="true"><circle cx="8" cy="8" r="61" fill="#ffb592"/><circle cx="614.5" cy="146.5" r="50.5" fill="#ffd24c"/><circle cx="191.5" cy="859.5" r="74.5" fill="#2f5d3a" fill-opacity=".6"/></svg>
+  <p class="t name" style="left:50px;top:80px;width:495px" aria-hidden="true">Amela Sporiš</p>
+  <p class="t tag" style="left:50px;top:109px;width:495px" aria-hidden="true">Senior digital product designer with a strong interest in UX research,<br>service design, ethical design, and exploring human creativity</p>
+
+  <h2 class="t sec" style="left:50px;top:169px">Education</h2>
+  <div class="hr" style="left:50px;top:184px;width:314px"></div>
+  <div class="vr" style="left:53px;top:211px;height:131px"></div>
+
+  <div class="sq" style="left:50px;top:208px"></div>
+  <h3 class="t role" style="left:68px;top:208.5px">Master of Graphic Technology</h3>
+  <div class="vr" style="left:301px;top:208px;height:8px"></div>
+  <p class="t date" style="left:309px;top:208.5px">2011 – 2013</p>
+  <p class="t org" style="left:68px;top:224px">Faculty of Graphic Arts, Zagreb</p>
+  <p class="t body nt" style="left:68px;top:243px;width:296px">Printing Technology, Module: Design of printed products</p>
+
+  <div class="sq" style="left:50px;top:274px"></div>
+  <h3 class="t role" style="left:68px;top:273.5px">Bachelor of Graphic Technology</h3>
+  <div class="vr" style="left:297px;top:273px;height:8px"></div>
+  <p class="t date" style="left:305px;top:273.5px">2008 – 2011</p>
+  <p class="t org" style="left:68px;top:289px">Faculty of Graphic Arts, Zagreb</p>
+  <p class="t body nt" style="left:68px;top:308px;width:296px">Printing Technology, Module: Design of printed products</p>
+
+  <div class="sq" style="left:50px;top:339px"></div>
+  <h3 class="t role" style="left:68px;top:338.5px">Gymnasium Čakovec</h3>
+  <div class="vr" style="left:293px;top:338px;height:8px"></div>
+  <p class="t date" style="left:301px;top:338.5px">2003 – 2007</p>
+  <p class="t org" style="left:68px;top:354px">General Secondary Education</p>
+
+  <h2 class="t sec" style="left:396px;top:169px">Personal interests</h2>
+  <div class="hr" style="left:396px;top:184px;width:149px"></div>
+  <p class="t body nt" style="left:396px;top:196px;width:149px">Psychology &amp; Human Behavior<br>Hands-on Creative Exploration (drawing, painting, collage, and many more)<br>Nature &amp; Outdoors<br>Photography<br>Dogs :)</p>
+
+  <h2 class="t sec" style="left:396px;top:318px">Languages</h2>
+  <div class="hr" style="left:396px;top:333px;width:149px"></div>
+  <p class="t body" style="left:396px;top:345px;width:149px">English - Fluent<br>German - Elementary</p>
+</section>
+
+<!-- Regenerate the PDF (from this folder):
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer \
+  --allow-file-access-from-files --virtual-time-budget=8000 --print-to-pdf=Amela-Sporis-CV.pdf cv.html -->
+</body>
+</html>

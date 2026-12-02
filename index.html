@@ -335,7 +335,10 @@
       <p class="lead">This portfolio is designed for desktop. Switch to a larger screen to explore my work.</p>
     </div>
     <div class="mcontact">
-        <a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <div class="mlinks">
+          <a href="cv/Amela-Sporis-CV.pdf" download="Amela-Sporis-CV.pdf" aria-label="Download CV (PDF)">CV <span class="ar" aria-hidden="true">↓</span></a>
+          <a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a>
+        </div>
         <button type="button" class="mmail" title="Copy email" aria-label="Copy email address amela.sporis@gmail.com">amela.sporis@gmail.com</button>
         <div class="mtoast" role="status">Email copied</div>
       </div>
@@ -837,7 +840,8 @@ addEventListener('resize', scaleCarousels);
   });
   const row = document.createElement('div');
   row.className = 'contact';
-  row.innerHTML = '<a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn ↗</a>'
+  row.innerHTML = '<a href="cv/Amela-Sporis-CV.pdf" download="Amela-Sporis-CV.pdf" aria-label="Download CV (PDF)">CV <span class="ar" aria-hidden="true">↓</span></a>'
+    + '<a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a>'
     + `<button type="button" title="Copy email" aria-label="Copy email address ${EMAIL}">${EMAIL}</button>`;
   row.querySelector('button').addEventListener('click', copy);
   document.getElementById('v-home').appendChild(row);
