@@ -281,15 +281,15 @@ const SCREENS = {
   wh: { hs: [['ch', 606, 573, 229, 50, 'See project details']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
   /* Massif: exported from the Test frame copy (no logo in the header), trimmed to its content */
-  cm: { h: 16124 / 1.5, strips: 6, navy: 10185.06, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
-        hs: [['cy', 220, 10574.06, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 10573.06, 179, 56, 'Back to all work', 'outline-navy']] },
+  cm: { h: 16106 / 1.5, strips: 6, navy: 10173.06, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
+        hs: [['cy', 220, 10566.06, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 10565.06, 179, 56, 'Back to all work', 'outline-navy']] },
   /* YAY and Heima: same new layout as Massif (paper #f5f1ea, dark "Next project" section at the end) */
-  cy: { h: 19723 / 1.5, strips: 7, navy: 12584.46,
-        hs: [['ch', 220, 12973.46, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12972.46, 179, 56, 'Back to all work', 'outline-navy']] },
+  cy: { h: 19729 / 1.5, strips: 7, navy: 12588.46,
+        hs: [['ch', 220, 12981.46, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12980.46, 179, 56, 'Back to all work', 'outline-navy']] },
   ch: { h: 9034 / 1.5, strips: 4, navy: 5458.13,
-        hs: [['cm', 220, 5847.13, 267, 54, 'View Massif case study', 'photo'], ['wm', 503, 5846.13, 179, 56, 'Back to all work', 'outline-navy']] }
+        hs: [['cm', 220, 5851.13, 267, 54, 'View Massif case study', 'photo'], ['wm', 503, 5850.13, 179, 56, 'Back to all work', 'outline-navy']] }
 };
-const FILES = { cm: 'massift', cy: 'yayr', ch: 'heimaq' };
+const FILES = { cm: 'massifv', cy: 'yayt', ch: 'heimas' };
 
 const hot = ([to, x, y, w, h, label, kindSet], box) => {
   const a = document.createElement('a');
@@ -314,7 +314,7 @@ for (const [k, s] of Object.entries(SCREENS)) {
     const page = view.querySelector('.page');
     for (let i = 0; i < s.strips; i++) {
       const img = document.createElement('img');
-      img.src = `img/${FILES[k]}-${i}.jpg?v=15`; img.alt = '';
+      img.src = `img/${FILES[k]}-${i}.jpg?v=17`; img.alt = '';
       img.width = 2160; img.height = 3000;
       if (i === s.strips - 1) img.style.marginTop = ((s.h * 1.5 - 3001) - 3000 * i) / 2160 * 100 + '%';
       if (i > 1) img.loading = 'lazy';
