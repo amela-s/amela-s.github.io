@@ -221,7 +221,7 @@
   .view:not(#v-home) .stage > img { clip-path: path(evenodd, "M0 0H1440V900H0Z M600 566H841V634H600Z M555 772H886V836H555Z"); }
   /* live project switcher (Figma "Project switcher"): sits where the baked one was, then sticks top-centre (72 px, in line with
      the signature) once the reader scrolls it there; while stuck it gets a navy, blurred background so it reads on the light page */
-  .psw { position: fixed; z-index: 3; left: 50%; top: 0; transform-origin: 50% 0; display: flex; align-items: center; gap: 20px;
+  .psw { position: absolute; z-index: 3; left: 50%; top: 0; transform-origin: 50% 0; display: flex; align-items: center; gap: 20px;
          height: 48px; padding: 0 24px; border-radius: 999px; white-space: nowrap;
          background: rgba(0, 0, 0, .39); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
          font: 400 16px/20px "Instrument Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .6);
@@ -229,7 +229,7 @@
   /* while stuck it hides on scroll down and comes back on scroll up, together with the signature */
   .psw.away { opacity: 0; translate: 0 -8px; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .psw.away { translate: none; } }
-  .psw.stuck { background: rgba(23, 36, 27, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  .psw.stuck { position: fixed; background: rgba(23, 36, 27, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 8px 24px -8px rgba(23, 36, 27, .45); }
   .psw .n b { font-weight: 500; color: #fff; }
   .psw .d { width: 1px; height: 16px; background: rgba(255, 255, 255, .25); }
@@ -892,7 +892,7 @@ matchMedia('(max-width: 760px)').addEventListener('change', () => { current = nu
 const IDLE = 2500;
 document.querySelectorAll('.case').forEach(view => {
   const sig = view.querySelector('.sig'), top = view.querySelector('.totop');
-  let last = 0, timer;
+  let last = 0, dir = 0, from = 0, timer;
   /* the back-to-top button follows the signature: hides on scroll down and after IDLE, comes back on scroll up */
   const set = away => {
     top?.classList.toggle('idle', away);
@@ -904,11 +904,13 @@ document.querySelectorAll('.case').forEach(view => {
     if (view.scrollTop >= 120) set(true);
   }, IDLE); };
   view.addEventListener('scroll', () => {
-    const y = view.scrollTop;
-    if (y < 120) set(false);
-    else if (y > last + 4) set(true);
-    else if (y < last - 4) set(false);
+    /* a direction counts only after 16 px of steady movement, so trackpad inertia wobbles don't flip it */
+    const y = view.scrollTop, d = Math.sign(y - last);
+    if (d && d !== dir) { dir = d; from = last; }
     last = y;
+    if (y < 120) set(false);
+    else if (dir > 0 && y - from > 16) set(true);
+    else if (dir < 0 && from - y > 16) set(false);
     idle();
   }, { passive: true });
   sig.addEventListener('focus', () => { set(false); idle(); });
@@ -938,7 +940,10 @@ document.querySelectorAll('.joined').forEach(view => {
   let pinned = false;
   const placePsw = () => {
     const s = Math.min(innerWidth / 1440, innerHeight / 900); // same scale as the intro stage
-    const natural = intro.getBoundingClientRect().top + innerHeight / 2 + (780 - 450) * s;
+    /* unpinned it sits in the scrolling page (position: absolute in the view), so it moves with the scroll itself
+       instead of being re-placed by script a frame late; pinned it is position: fixed */
+    const base = intro.offsetTop + innerHeight / 2 + (780 - 450) * s; // in page coordinates
+    const natural = base - view.scrollTop; // in the window
     const sigAway = sig.classList.contains('away');
     const was = pinned;
     if (natural > 72) pinned = false;
@@ -946,7 +951,7 @@ document.querySelectorAll('.joined').forEach(view => {
     if (pinned && !was && natural < 72 - 48) { // came back from off-screen: start hidden so it fades in like the signature
       psw.style.transition = 'none'; psw.classList.add('away', 'stuck'); psw.style.top = '72px'; psw.offsetWidth; psw.style.transition = '';
     }
-    psw.style.top = (pinned ? 72 : natural) + 'px';
+    psw.style.top = (pinned ? 72 : base) + 'px';
     psw.style.transform = `translateX(-50%) scale(${pinned ? 1 : s})`;
     psw.classList.toggle('stuck', pinned);
     psw.classList.toggle('away', pinned && sigAway);
