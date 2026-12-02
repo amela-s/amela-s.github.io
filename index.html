@@ -548,6 +548,13 @@ document.querySelectorAll('.joined').forEach(view => {
   psw.innerHTML = `<span class="n" aria-hidden="true"><b>0${idx + 1}</b> / 03</span><span class="d" aria-hidden="true"></span>` +
     PROJECTS.map(([to, name]) => to === me ? `<span aria-current="page">${name}</span>` : `<a href="#${to}">${name}</a>`).join('');
   view.appendChild(psw);
+  /* the switcher, signature and back-to-top button are position: fixed, so the mouse wheel over them doesn't reach
+     this scrolling view on its own: pass it on, so the page scrolls wherever the pointer is */
+  [psw, sig, btn].forEach(el => el.addEventListener('wheel', e => {
+    if (e.ctrlKey) return; // pinch-zoom
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view.clientHeight : 1;
+    view.scrollBy(e.deltaX * unit, e.deltaY * unit);
+  }, { passive: true }));
   /* Scrolling down past the intro, the switcher simply scrolls away with the page (no pause at the top).
      It pins at 72 px only when the signature comes back (scroll up), and from then on fades out/in with the signature. */
   let pinned = false;
