@@ -847,6 +847,11 @@ addEventListener('resize', scaleCarousels);
 function fit() {
   const k = Math.min(innerWidth / 1440, innerHeight / 900);
   document.querySelectorAll('.stage').forEach(st => st.style.transform = `scale(${k}) translate(-50%, -50%)`);
+  /* home intro copy is pinned to the bottom-left corner: its left edge 72 px and its bottom 68 px from the window,
+     like the signature and contact row (Figma: copy at x 72, bottom at y 832 of the 900 frame) */
+  const home = document.querySelector('#v-home .stage');
+  if (home) { home.style.left = home.style.top = '0';
+    home.style.transform = `translate(${72 - 72 * k}px, ${innerHeight - 68 - 832 * k}px) scale(${k})`; }
 }
 addEventListener('resize', fit); fit();
 
