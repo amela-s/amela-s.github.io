@@ -15,7 +15,7 @@
   /* Layout: the final Figma screens, exported as images and shown one at a time.
      Clickable areas sit exactly on the Figma buttons (same links as the Figma prototype).
      Only the first screen adds live motion: the sunflower shadows behind its text layer. */
-  :root { color-scheme: dark; --navy: #050a2d; --paper: #f5f1ea;
+  :root { color-scheme: dark; --navy: #17241b; --paper: #f5f1ea;
           /* button hover: same tone, slightly lighter / darker, a small lift and a soft shadow */
           --ease: .25s ease-in-out; --lift: translateY(-3px); --press: translateY(-1px);
           --navy-hover: #1c2358;                                   /* navy, HSL lightness 10 % → 23 % */
@@ -118,11 +118,11 @@
   .joined { --paper: #f5f1ea; } /* = Figma frame fill */
   .joined .car-arrows button { width: 40px; height: 40px; }
   /* wider than 1440: the dark "Next project" section runs to the window edges (box-shadow + clip, so no horizontal scroll) */
-  .navy-bleed { position: absolute; z-index: -1; left: 0; right: 0; bottom: -2px; background: #05092d;
-                box-shadow: 0 0 0 100vmax #05092d; clip-path: inset(0 -100vmax); pointer-events: none; }
-  .page .btn.photo, .page .btn.outline-navy { background: #05092d; box-shadow: 0 0 0 3px #05092d; }
+  .navy-bleed { position: absolute; z-index: -1; left: 0; right: 0; bottom: -2px; background: #17241b;
+                box-shadow: 0 0 0 100vmax #17241b; clip-path: inset(0 -100vmax); pointer-events: none; }
+  .page .btn.photo, .page .btn.outline-navy { background: #17241b; box-shadow: 0 0 0 3px #17241b; }
   /* white outline on navy (secondary): on hover a faint white tint replaces the stroke */
-  .btn.outline-navy .face { border: calc(1 * var(--u)) solid rgba(255, 255, 255, .35); color: #fff; background: #05092d; }
+  .btn.outline-navy .face { border: calc(1 * var(--u)) solid rgba(255, 255, 255, .35); color: #fff; background: #17241b; }
   .btn.outline-navy:hover .face, .btn.outline-navy:focus-visible .face { background: #26382b; border-color: transparent; }
   .btn.outline-navy:focus-visible .face { outline-color: #fff; }
   /* Heima as live HTML (trial): laid out at the Figma width of 1440 and scaled with zoom (set in JS), so text stays sharp */
@@ -177,8 +177,8 @@
   .hx-learn h4 { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 1.12px; text-transform: uppercase; color: #55586a; }
   .hx-learn p { font-size: 22px; line-height: 32px; width: 849px; }
   /* "Next project": navy to the window edges on wide screens, like the strip version's band */
-  .hx-next { position: relative; height: 564px; padding: 120px 220px; background: #05092d; color: #fff;
-             box-shadow: 0 0 0 100vmax #05092d; clip-path: inset(0 -100vmax -2px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .hx-next { position: relative; height: 564px; padding: 120px 220px; background: #17241b; color: #fff;
+             box-shadow: 0 0 0 100vmax #17241b; clip-path: inset(0 -100vmax -2px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
   .hx-next .hx-nl { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.7); }
   .hx-next .hx-st mark { background: #ffd24c; color: #17241b; }
   .hx-next .hx-st { font-size: 36px; line-height: 44px; letter-spacing: -.36px; }
@@ -229,8 +229,8 @@
   /* while stuck it hides on scroll down and comes back on scroll up, together with the signature */
   .psw.away { opacity: 0; translate: 0 -8px; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .psw.away { translate: none; } }
-  .psw.stuck { background: rgba(5, 10, 45, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-               box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 8px 24px -8px rgba(5, 10, 45, .45); }
+  .psw.stuck { background: rgba(23, 36, 27, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+               box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 8px 24px -8px rgba(23, 36, 27, .45); }
   .psw .n b { font-weight: 500; color: #fff; }
   .psw .d { width: 1px; height: 16px; background: rgba(255, 255, 255, .25); }
   .psw [aria-current] { font-weight: 500; color: #fff; }
