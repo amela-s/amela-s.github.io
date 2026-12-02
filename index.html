@@ -111,8 +111,11 @@
   .btn:focus-visible .face { outline: 2px solid #05092d; outline-offset: 3px; }
   .btn.photo:focus-visible .face { outline-color: #fff; }
   /* project pages (new Figma): lighter paper, smaller carousel arrows, dark "Next project" section */
-  .joined { --paper: #faf6ef; } /* = Figma frame fill */
+  .joined { --paper: #f5f1ea; } /* = Figma frame fill */
   .joined .car-arrows button { width: 40px; height: 40px; }
+  /* wider than 1440: the dark "Next project" section runs to the window edges (box-shadow + clip, so no horizontal scroll) */
+  .navy-bleed { position: absolute; z-index: -1; left: 0; right: 0; bottom: -2px; background: #05092d;
+                box-shadow: 0 0 0 100vmax #05092d; clip-path: inset(0 -100vmax); pointer-events: none; }
   .page .btn.photo, .page .btn.outline-navy { background: #05092d; box-shadow: 0 0 0 3px #05092d; }
   /* white outline on navy (secondary): on hover a faint white tint replaces the stroke */
   .btn.outline-navy .face { border: calc(1 * var(--u)) solid rgba(255, 255, 255, .35); color: #fff; background: #05092d; }
@@ -166,6 +169,8 @@
            font: 400 16px/1.25 "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
   .contact a:hover, .contact button:hover { color: #fff; }
   .contact :focus-visible, .copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  /* phones: the contact links live at the bottom of the phone note only (this rule must come after the one above) */
+  @media (max-width: 760px) { .contact { display: none; } }
   .toast { position: fixed; z-index: 3; right: 72px; top: 146px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--navy);
            font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events: none; }
   .toast.on { opacity: 1; transform: none; }
@@ -274,13 +279,13 @@ const SCREENS = {
   /* Massif: exported from the Test frame copy (no logo in the header), trimmed to its content */
   cm: { h: 16124 / 1.5, strips: 6, navy: 10185.06, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
         hs: [['cy', 220, 10574.06, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 10573.06, 179, 56, 'Back to all work', 'outline-navy']] },
-  /* YAY and Heima: same new layout as Massif (paper #faf6ef, dark "Next project" section at the end) */
+  /* YAY and Heima: same new layout as Massif (paper #f5f1ea, dark "Next project" section at the end) */
   cy: { h: 19723 / 1.5, strips: 7, navy: 12584.46,
         hs: [['ch', 220, 12973.46, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12972.46, 179, 56, 'Back to all work', 'outline-navy']] },
   ch: { h: 9034 / 1.5, strips: 4, navy: 5458.13,
         hs: [['cm', 220, 5847.13, 267, 54, 'View Massif case study', 'photo'], ['wm', 503, 5846.13, 179, 56, 'Back to all work', 'outline-navy']] }
 };
-const FILES = { cm: 'massifs', cy: 'yayq', ch: 'heimap' };
+const FILES = { cm: 'massift', cy: 'yayr', ch: 'heimaq' };
 
 const hot = ([to, x, y, w, h, label, kindSet], box) => {
   const a = document.createElement('a');
@@ -305,7 +310,7 @@ for (const [k, s] of Object.entries(SCREENS)) {
     const page = view.querySelector('.page');
     for (let i = 0; i < s.strips; i++) {
       const img = document.createElement('img');
-      img.src = `img/${FILES[k]}-${i}.jpg?v=14`; img.alt = '';
+      img.src = `img/${FILES[k]}-${i}.jpg?v=15`; img.alt = '';
       img.width = 2160; img.height = 3000;
       if (i === s.strips - 1) img.style.marginTop = ((s.h * 1.5 - 3001) - 3000 * i) / 2160 * 100 + '%';
       if (i > 1) img.loading = 'lazy';
@@ -313,7 +318,12 @@ for (const [k, s] of Object.entries(SCREENS)) {
       page.appendChild(img);
     }
     s.hs.forEach(h => page.appendChild(hot(h, s.h)));
-    if (view.classList.contains('joined')) continue; // the new Figma frames have no baked-in signature
+    if (view.classList.contains('joined')) { // the new Figma frames have no baked-in signature
+      const band = document.createElement('div'); band.className = 'navy-bleed';
+      band.style.top = `calc(${s.navy} * 100cqw / 1440 + .5px)`; // measured from the strips (the page box is rounded a hair shorter than them)
+      page.appendChild(band);
+      continue;
+    }
     const m = document.createElement('div'); m.className = 'sig-mask';
     Object.assign(m.style, { left: 68 / 1440 * 100 + '%', top: 68 / s.h * 100 + '%', width: 46 / 1440 * 100 + '%', height: 102 / s.h * 100 + '%' });
     page.appendChild(m);
