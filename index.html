@@ -6,11 +6,21 @@
 <title>Amela Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('wait'); /* hide the first screen until its images and font are loaded */</script>
 <style>
+  /* first load: keep the screen navy (animations paused) until the first screen is ready, then fade it in */
+  html.wait .view.on { opacity: 0; transition: none; }
+  html.wait .view.on * { animation-play-state: paused !important; }
+  html.ready .view.on { transition: opacity .5s ease, visibility 0s; }
   /* Layout: the final Figma screens, exported as images and shown one at a time.
      Clickable areas sit exactly on the Figma buttons (same links as the Figma prototype).
      Only the first screen adds live motion: the sunflower shadows behind its text layer. */
-  :root { color-scheme: dark; --navy: #050a2d; --paper: #f5f1ea; }
+  :root { color-scheme: dark; --navy: #050a2d; --paper: #f5f1ea;
+          /* button hover: same tone, slightly lighter / darker, a small lift and a soft shadow */
+          --ease: .25s ease-in-out; --lift: translateY(-3px); --press: translateY(-1px);
+          --navy-hover: #1c2358;                                   /* navy, HSL lightness 10 % → 23 % */
+          --shadow-light: 0 8px 18px -8px rgba(5, 9, 45, .28);
+          --shadow-photo: 0 10px 24px -6px rgba(0, 0, 0, .45); }
   html, body { height: 100%; }
   body { margin: 0; background: var(--navy); overflow: hidden; }
 
@@ -30,7 +40,22 @@
 
 
   /* project intros: the photo fills the whole window; the text layer stays centred like the Figma frame */
+  /* Massif: intro and case study are one page; the intro fills the first screen */
+  .intro { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
   #v-wm { background: var(--navy) url("img/work-massif-bg.jpg?v=13") center / cover no-repeat; }
+  .joined .sig.dark { background: #fff; }
+  /* back to top: fixed bottom-right, fades in once the reader is 300 px into the project details.
+     Hidden = also out of the Tab order and the accessibility tree (visibility), shown = a normal focusable button */
+  .totop { position: fixed; z-index: 3; right: 72px; bottom: 72px; width: 52px; height: 52px; border: 0; border-radius: 999px;
+           background: #05092d; color: #fff; font: 500 20px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer;
+           opacity: 0; visibility: hidden; transform: translateY(8px);
+           transition: opacity .3s ease, transform var(--ease), background-color var(--ease), box-shadow var(--ease), visibility 0s linear .3s; }
+  .totop.on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform var(--ease), background-color var(--ease), box-shadow var(--ease), visibility 0s; }
+  .intro:focus { outline: none; }
+  .totop.on:hover, .totop.on:focus-visible { background: var(--navy-hover); transform: var(--lift); }
+  .totop.on:active { transform: var(--press); box-shadow: none; }
+  .totop:focus-visible { outline: 2px solid #05092d; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .totop { transform: none; } }
   #v-wy { background: var(--navy) url("img/work-yay-bg.jpg?v=13") center / cover no-repeat; }
   #v-wh { background: var(--navy) url("img/work-heima-bg.jpg?v=13") center / cover no-repeat; }
 
@@ -60,6 +85,77 @@
   .sig-mask { position: absolute; background: var(--paper); pointer-events: none; }
 
   .hot { position: absolute; display: block; cursor: pointer; border-radius: 999px; }
+  /* buttons baked into the Figma images get a live copy on top (same size, font and icon as in Figma),
+     so they can lift on hover. The baked one underneath is covered with paper (case studies)
+     or cut out of the text layer (intros). --u = one Figma px. */
+  .page { container-type: inline-size; }
+  .page .btn { --u: calc(100cqw / 1440); background: var(--paper); box-shadow: 0 0 0 3px var(--paper); } /* also covers the baked button's soft edge */
+  .stage .btn { --u: 1px; }
+  .btn .face { position: absolute; inset: 0; box-sizing: border-box; display: flex; align-items: center; gap: calc(10 * var(--u));
+               padding: 0 calc(20 * var(--u)) 0 calc(24 * var(--u)); border-radius: 999px;
+               font: 500 calc(18 * var(--u)) / calc(22 * var(--u)) "Instrument Sans", system-ui, sans-serif; white-space: nowrap;
+               transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease), border-color var(--ease); }
+  .btn .face svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); flex: none; }
+  .btn:hover .face, .btn:focus-visible .face { transform: var(--lift); }
+  .btn:active .face { transform: var(--press); box-shadow: none; }
+  .btn:focus-visible { outline: none; }
+  /* dark (primary, on paper): navy gets a touch lighter, darker shadow */
+  .btn.dark .face { background: #05092d; color: #fff; }
+  .btn.dark:hover .face, .btn.dark:focus-visible .face { background: var(--navy-hover); }
+  /* light outline (secondary, on paper): on hover the stroke goes, a faint navy tint and a light shadow take its place */
+  .btn.outline .face { border: calc(1 * var(--u)) solid rgba(5, 9, 45, .35); color: #05092d; background: var(--paper); }
+  .btn.outline:hover .face, .btn.outline:focus-visible .face { background: #ebe8e5; border-color: transparent; box-shadow: var(--shadow-light); }
+  /* white on a photo: slightly darker white, deeper shadow so it reads against the image */
+  .btn.photo .face { background: #fff; color: #05092d; }
+  .btn.photo:hover .face, .btn.photo:focus-visible .face { background: #eef0f6; box-shadow: var(--shadow-photo); }
+  .btn:focus-visible .face { outline: 2px solid #05092d; outline-offset: 3px; }
+  .btn.photo:focus-visible .face { outline-color: #fff; }
+  /* project pages (new Figma): lighter paper, smaller carousel arrows, dark "Next project" section */
+  .joined { --paper: #faf6ef; } /* = Figma frame fill */
+  .joined .car-arrows button { width: 40px; height: 40px; }
+  .page .btn.photo, .page .btn.outline-navy { background: #05092d; box-shadow: 0 0 0 3px #05092d; }
+  /* white outline on navy (secondary): on hover a faint white tint replaces the stroke */
+  .btn.outline-navy .face { border: calc(1 * var(--u)) solid rgba(255, 255, 255, .35); color: #fff; background: #05092d; }
+  .btn.outline-navy:hover .face, .btn.outline-navy:focus-visible .face { background: #1c2358; border-color: transparent; }
+  .btn.outline-navy:focus-visible .face { outline-color: #fff; }
+  /* back to top over the dark section: turns white so it stays visible */
+  .totop.over-navy { background: #fff; color: #05092d; }
+  .totop.over-navy.on:hover, .totop.over-navy.on:focus-visible { background: #eef0f6; }
+  .totop.over-navy:focus-visible { outline-color: #fff; }
+  /* first screen: the live "See selected work" rises in with the text, as the baked one did */
+  #v-home .btn { opacity: 0; transform: translateY(10px); animation: mrise .9s 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
+  @media (prefers-reduced-motion: reduce) { #v-home .btn { animation: none; opacity: 1; transform: none; } }
+  /* project switcher (Nielsen Norman: links must look clickable on hover, the current page stays distinct and inert):
+     the other projects go from 60 % to full white and get an underline; the current one has no link and no hover */
+  .nav { border-radius: 6px; }
+  .nav .lbl { position: absolute; left: 6px; top: 10px; color: #fff; white-space: nowrap;
+              font: 400 16px/20px "Instrument Sans", system-ui, sans-serif;
+              text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+              opacity: 0; transition: opacity var(--ease); }
+  .nav:hover .lbl, .nav:focus-visible .lbl { opacity: 1; }
+  /* intros: cut the baked "See project details" out of the text layer, the live copy sits there */
+  .view:not(#v-home) .stage > img { clip-path: path(evenodd, "M0 0H1440V900H0Z M600 565H841V631H600Z M555 772H886V836H555Z"); }
+  /* live project switcher (Figma "Project switcher"): sits where the baked one was, then sticks top-centre (72 px, in line with
+     the signature) once the reader scrolls it there; while stuck it gets a navy, blurred background so it reads on the light page */
+  .psw { position: fixed; z-index: 3; left: 50%; top: 0; transform-origin: 50% 0; display: flex; align-items: center; gap: 20px;
+         height: 48px; padding: 0 24px; border-radius: 999px; white-space: nowrap;
+         background: rgba(0, 0, 0, .39); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+         font: 400 16px/20px "Instrument Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .6);
+         transition: background-color .3s ease, box-shadow .3s ease, opacity .3s ease, translate .3s ease; }
+  /* while stuck it hides on scroll down and comes back on scroll up, together with the signature */
+  .psw.away { opacity: 0; translate: 0 -8px; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .psw.away { translate: none; } }
+  .psw.stuck { background: rgba(5, 10, 45, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+               box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 8px 24px -8px rgba(5, 10, 45, .45); }
+  .psw .n b { font-weight: 500; color: #fff; }
+  .psw .d { width: 1px; height: 16px; background: rgba(255, 255, 255, .25); }
+  .psw [aria-current] { font-weight: 500; color: #fff; }
+  .psw a { color: inherit; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 5px;
+           border-radius: 4px; transition: color var(--ease), text-decoration-color var(--ease); }
+  .psw a:hover, .psw a:focus-visible { color: #fff; text-decoration-color: currentColor; }
+  .psw a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover .face, .btn:focus-visible .face, .btn:active .face, .totop.on:hover, .totop.on:focus-visible, .car-arrows button:hover { transform: none; } }
   .hot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .case .hot:focus-visible { outline-color: var(--navy); }
   /* intro: the e-mail copies the address on click */
@@ -90,7 +186,10 @@
   .car-dots button[aria-current="true"] { width: 20px; background: #2600ff; }
   .car-arrows { display: flex; gap: 8px; }
   .car-arrows button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid transparent; background: #05092d; color: #fff;
-         font: 500 18px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+         font: 500 18px/1 "Instrument Sans", system-ui, sans-serif; cursor: pointer;
+         transition: background-color var(--ease), color var(--ease), border-color var(--ease), transform var(--ease), box-shadow var(--ease); }
+  .car-arrows button:not(:disabled):hover { background: var(--navy-hover); border-color: transparent; transform: var(--lift); }
+  .car-arrows button:not(:disabled):active { transform: var(--press); box-shadow: none; }
   .car-arrows button:disabled { background: transparent; border-color: rgba(5, 9, 45, .2); color: rgba(5, 9, 45, .3); cursor: default; }
   .car button:focus-visible { outline: 2px solid #2600ff; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .view, .view.on { transition: none; } }
@@ -151,30 +250,51 @@
       </div>
   </div>
 </section>
-<section class="view" id="v-wm" aria-label="Massif"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-massif-fg.png?v=13" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></section>
-<section class="view" id="v-wy" aria-label="YAY"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-yay-fg.png?v=13" alt="YAY: a digital gift card platform connecting people and businesses."></div></section>
-<section class="view" id="v-wh" aria-label="Heima"><a class="fsig" href="#home" aria-label="Home"></a><div class="stage"><img src="img/work-heima-fg.png?v=13" alt="Heima: a family app for household management."></div></section>
-<section class="view case" id="v-cm" aria-label="Massif case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
-<section class="view case" id="v-cy" aria-label="YAY case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
-<section class="view case" id="v-ch" aria-label="Heima case study"><a class="sig hot" href="#home" aria-label="Home"></a><div class="page"></div></section>
+<section class="view case joined" id="v-cm" aria-label="Massif"><a class="sig hot" href="#home" aria-label="Home"></a>
+  <div class="intro" id="v-wm"><div class="stage"><img src="img/work-massif-fg2.png?v=15" alt="Massif: all-in-one location workspace for production teams and location professionals."></div></div>
+  <div class="page" id="massif-details"></div>
+  <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
+<section class="view case joined" id="v-cy" aria-label="YAY"><a class="sig hot" href="#home" aria-label="Home"></a>
+  <div class="intro" id="v-wy"><div class="stage"><img src="img/work-yay-fg.png?v=13" alt="YAY: a digital gift card platform connecting people and businesses."></div></div>
+  <div class="page" id="yay-details"></div>
+  <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
+<section class="view case joined" id="v-ch" aria-label="Heima"><a class="sig hot" href="#home" aria-label="Home"></a>
+  <div class="intro" id="v-wh"><div class="stage"><img src="img/work-heima-fg2.png?v=13" alt="Heima: helping families organize household tasks and share responsibilities."></div></div>
+  <div class="page" id="heima-details"></div>
+  <button type="button" class="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button></section>
 
 <script>
 /* Clickable areas and links, read from the Figma prototype (x, y, w, h in Figma pixels). */
 const SCREENS = {
   home: { hs: [['wm', 82, 778, 226, 50, 'See selected work']] },
-  wm: { hs: [['cm', 606, 573, 229, 50, 'See project details'], ['wy', 745, 784, 42, 40, 'YAY'], ['wh', 795, 784, 60, 40, 'Heima']] },
-  wy: { hs: [['cy', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wh', 796, 784, 60, 40, 'Heima']] },
-  wh: { hs: [['ch', 606, 573, 229, 50, 'See project details'], ['wm', 678, 784, 60, 40, 'Massif'], ['wy', 746, 784, 42, 40, 'YAY']] },
+  wm: { hs: [['cm', 606, 573, 229, 50, 'See project details']] }, /* the project switcher is a live, sticky element (.psw) */
+  wy: { hs: [['cy', 606, 573, 229, 50, 'See project details']] },
+  wh: { hs: [['ch', 606, 573, 229, 50, 'See project details']] },
   /* case studies: strips of 3000 px at 1.5x; the last strip is a full 3000 px cut from the very bottom, pulled up over the previous one */
-  cm: { h: 16054 / 1.5, strips: 6, hs: [['cy', 220, 10531, 250, 50, 'View YAY! case study'], ['wm', 486, 10530, 179, 52, 'Back to all work']] },
-  cy: { h: 19446 / 1.5, strips: 7, hs: [['ch', 220, 12792, 266, 50, 'View Heima case study'], ['wm', 502, 12791, 179, 52, 'Back to all work']] },
-  ch: { h: 9205 / 1.5, strips: 4, hs: [['cm', 220, 5965, 267, 50, 'View Massif case study'], ['wm', 503, 5964, 179, 52, 'Back to all work']] }
+  /* Massif: exported from the Test frame copy (no logo in the header), trimmed to its content */
+  cm: { h: 16124 / 1.5, strips: 6, navy: 10185.06, /* new Figma layout (Massif scroll 3249:234583): dark "Next project" section from y 10221 */
+        hs: [['cy', 220, 10574.06, 250, 54, 'View YAY! case study', 'photo'], ['wm', 486, 10573.06, 179, 56, 'Back to all work', 'outline-navy']] },
+  /* YAY and Heima: same new layout as Massif (paper #faf6ef, dark "Next project" section at the end) */
+  cy: { h: 19723 / 1.5, strips: 7, navy: 12584.46,
+        hs: [['ch', 220, 12973.46, 266, 54, 'View Heima case study', 'photo'], ['wm', 502, 12972.46, 179, 56, 'Back to all work', 'outline-navy']] },
+  ch: { h: 9034 / 1.5, strips: 4, navy: 5458.13,
+        hs: [['cm', 220, 5847.13, 267, 54, 'View Massif case study', 'photo'], ['wm', 503, 5846.13, 179, 56, 'Back to all work', 'outline-navy']] }
 };
-const FILES = { cm: 'massif', cy: 'yay', ch: 'heima' };
+const FILES = { cm: 'massifs', cy: 'yayq', ch: 'heimap' };
 
-const hot = ([to, x, y, w, h, label], box) => {
+const hot = ([to, x, y, w, h, label, kindSet], box) => {
   const a = document.createElement('a');
   a.className = 'hot'; a.href = '#' + to; a.setAttribute('aria-label', label);
+  /* Figma buttons: "View … case study" (dark), "Back to all work" (light outline), "See selected work" / "See project details" (white on a photo) */
+  const kind = kindSet || (/^View /.test(label) ? 'dark' : label === 'Back to all work' ? 'outline' : /^See (selected work|project details)$/.test(label) ? 'photo' : null);
+  if (kind) {
+    const icon = /^(View |See selected work)/.test(label) ? '' : label === 'See project details' ? ' style="transform:rotate(90deg)"' : null; // → right, ↓ down
+    a.classList.add('btn', kind);
+    a.innerHTML = `<span class="face" aria-hidden="true"><span>${label}</span>${icon === null ? '' :
+      `<svg viewBox="0 0 20 20" fill="none"${icon}><path d="M4.1665 10.0003H15.8332M9.99984 15.8337L15.8332 10.0003L9.99984 4.16699" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</span>`;
+  }
+  /* project switcher on the intros: the other projects are links; the current one stays plain text */
+  if (/^(Massif|YAY|Heima)$/.test(label)) { a.classList.add('nav'); a.innerHTML = `<span class="lbl" aria-hidden="true">${label}</span>`; }
   if (box) Object.assign(a.style, { left: x / 1440 * 100 + '%', top: y / box * 100 + '%', width: w / 1440 * 100 + '%', height: h / box * 100 + '%' });
   else Object.assign(a.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
   return a;
@@ -185,7 +305,7 @@ for (const [k, s] of Object.entries(SCREENS)) {
     const page = view.querySelector('.page');
     for (let i = 0; i < s.strips; i++) {
       const img = document.createElement('img');
-      img.src = `img/${FILES[k]}-${i}.jpg?v=13`; img.alt = '';
+      img.src = `img/${FILES[k]}-${i}.jpg?v=14`; img.alt = '';
       img.width = 2160; img.height = 3000;
       if (i === s.strips - 1) img.style.marginTop = ((s.h * 1.5 - 3001) - 3000 * i) / 2160 * 100 + '%';
       if (i > 1) img.loading = 'lazy';
@@ -193,6 +313,7 @@ for (const [k, s] of Object.entries(SCREENS)) {
       page.appendChild(img);
     }
     s.hs.forEach(h => page.appendChild(hot(h, s.h)));
+    if (view.classList.contains('joined')) continue; // the new Figma frames have no baked-in signature
     const m = document.createElement('div'); m.className = 'sig-mask';
     Object.assign(m.style, { left: 68 / 1440 * 100 + '%', top: 68 / s.h * 100 + '%', width: 46 / 1440 * 100 + '%', height: 102 / s.h * 100 + '%' });
     page.appendChild(m);
@@ -205,32 +326,32 @@ for (const [k, s] of Object.entries(SCREENS)) {
 /* Massif carousels: slides exported from the Figma components, copy from the "Copy — Massif carousels" frame.
    y = top of the carousel in the Figma frame, h = visible height, row = top of the caption row. */
 const CAROUSELS = { cm: [
-  { y: 2682.89, h: 590, w: 1000, row: 3292.89, slides: [
+  { y: 2512.89, h: 590, w: 1000, row: 3122.89, slides: [
     ['nav-1', 'All projects', 'Projects sit at the top of the primary sidebar, as the centre of users’ work.'],
     ['nav-2', 'Project page', 'Tabs organise everything about a project: locations, tasks, key dates, files and details.'],
     ['nav-3', 'Project folder', 'Breadcrumbs show where you are inside a project, replacing a secondary sidebar.'],
     ['nav-4', 'Location database', 'The database keeps a secondary sidebar for its more complex folder structure.'] ] },
-  { y: 3517.89, h: 590, w: 1000, row: 4127.89, slides: [
+  { y: 3382.89, h: 590, w: 1000, row: 3992.89, slides: [
     ['browse-1', 'Grid view', 'Scan all photos and videos of a location at once, with its details in the sidebar.'],
     ['browse-2', 'List view', 'Larger media for reviewing a location media closely before shortlisting it.'] ] },
-  { y: 4352.89, h: 590, w: 1000, row: 4962.89, slides: [
+  { y: 4252.89, h: 590, w: 1000, row: 4862.89, slides: [
     ['search-1', 'Starting a search', 'Recent searches and AI suggestions help users describe a scene, not just type a name.'],
     ['search-2', 'Instant results', 'Results are grouped into locations, media, projects, documents and folders.'],
     ['search-3', 'Search by image', 'Ability to drop a reference photo to find visually similar locations.'],
     ['search-4', 'Search results', 'A full results page with tabs and filters for deeper browsing.'] ] }
 ],
 cy: [
-  { y: 4535.93, h: 590, w: 1000, row: 5145.93, slides: [
+  { y: 4460.93, h: 590, w: 1000, row: 5070.93, slides: [
     ['yw1-1', 'Choosing a path', 'New users choose whether they want to buy gift cards or accept them as a merchant.'],
     ['yw1-2', 'Merchant onboarding', 'A step-by-step setup guides merchants through their company profile setup, billing and verification.'],
     ['yw1-3', 'Reports', 'Merchants track revenue and transactions over time and export them as CSV.'],
     ['yw1-4', 'Order details', 'Businesses track each gift card order, see who has accepted it and resend or reassign gifts.'] ] },
-  { y: 5901.86, h: 590, w: 1000, row: 6511.86, slides: [
+  { y: 5896.86, h: 590, w: 1000, row: 6506.86, slides: [
     ['yw2-1', 'Team manager dashboard', 'Team managers see their team’s YAY balance, add funds and follow recent orders.'],
     ['yw2-2', 'Low balance alerts', 'Team managers set a trigger amount and get an email before their balance runs low.'],
     ['yw2-3', 'Order details', 'Each order provides an overview of the purchase and its recipients, allowing managers to track gift card statuses, resend or reassign gifts, and add recipients in bulk.'],
     ['yw2-4', 'Requesting funds', 'Senders request funds, and pending requests stay visible on their home screen until they are confirmed.'] ] },
-  { y: 6736.86, h: 589, w: 1000, row: 7345.86, slides: [
+  { y: 6766.86, h: 589, w: 1000, row: 7375.86, slides: [
     ['ytp-1', 'Template library', 'HR teams choose from ready-made templates for birthdays, work anniversaries and achievements.'],
     ['ytp-2', 'Creating a template', 'Teams personalise the message, gift wrapping, media and background, then save it for reuse.'] ] }
 ] };
@@ -291,9 +412,8 @@ addEventListener('resize', scaleCarousels);
     [480, 516, 60, 600, .9],     // eyebrow
     [528, 598, 60, 1200, 1.1],   // headline line 1
     [598, 660, 60, 1200, 1.25],  // headline line 2
-    [660, 732, 60, 1200, 1.4],   // highlighted line
-    [770, 836, 60, 330, 1.6]     // See selected work
-  ];
+    [660, 732, 60, 1200, 1.4]    // highlighted line
+  ];                             // "See selected work" is a live button now (same timing, 1.6 s)
   parts.forEach(([t, b, l, r, d]) => {
     const im = layer.cloneNode(); im.removeAttribute('alt'); im.setAttribute('aria-hidden', 'true'); im.className = 'reveal';
     im.style.clipPath = `inset(${t}px ${1440 - r}px ${900 - b}px ${l}px)`; im.style.animationDelay = d + 's';
@@ -345,32 +465,106 @@ addEventListener('resize', fit); fit();
 
 /* router */
 let current = null;
+/* each project is one page: intro (#wm / #wy / #wh) on top, project details (#cm / #cy / #ch) below */
+const JOIN = { wm: 'cm', wy: 'cy', wh: 'ch' };
+const VIEW = k => JOIN[k] || k;
+const topOf = (v, k) => /^c/.test(k) ? v.querySelector('.page').offsetTop : 0; // details or intro
 function show() {
   let k = (location.hash || '#home').slice(1);
   if (!SCREENS[k]) k = 'home';
   if (matchMedia('(max-width: 760px)').matches) k = 'home';
-  if (k === current) return;
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + k));
-  const v = document.getElementById('v-' + k);
-  if (v.classList.contains('case')) { v.scrollTop = 0; scaleCarousels(); }
+  const vk = VIEW(k);
+  if (vk === current) return;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + vk));
+  const v = document.getElementById('v-' + vk);
+  if (v.classList.contains('case')) { scaleCarousels(); v.scrollTop = topOf(v, k); }
   light.setActive(k === 'home');
-  current = k;
+  current = vk;
 }
+/* inside a project page, its own links just scroll (intro ↔ project details) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const k = a.getAttribute('href').slice(1);
+  if (k === 'home' || !SCREENS[k] || VIEW(k) !== current) return;
+  e.preventDefault();
+  const v = document.getElementById('v-' + current);
+  v.scrollTo({ top: topOf(v, k), behavior: reduce ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#' + k);
+});
 addEventListener('hashchange', show);
 matchMedia('(max-width: 760px)').addEventListener('change', () => { current = null; show(); });
 
-/* signature: show only when scrolling up (or within the first 120 px) */
+/* signature: show only when scrolling up (or within the first 120 px), and hide again after the reader stops scrolling
+   for IDLE ms. The sticky project switcher (.psw) follows the signature; a "sigchange" event tells it to re-check. */
+const IDLE = 2500;
 document.querySelectorAll('.case').forEach(view => {
   const sig = view.querySelector('.sig');
-  let last = 0;
+  let last = 0, timer;
+  const set = away => { if (sig.classList.contains('away') !== away) { sig.classList.toggle('away', away); view.dispatchEvent(new Event('sigchange')); } };
+  const held = () => [sig, view.querySelector('.psw')].some(el => el && (el.matches(':hover') || el.contains(document.activeElement)));
+  const idle = () => { clearTimeout(timer); timer = setTimeout(() => { if (view.scrollTop >= 120 && !held()) set(true); else if (held()) idle(); }, IDLE); };
   view.addEventListener('scroll', () => {
     const y = view.scrollTop;
-    if (y < 120) sig.classList.remove('away');
-    else if (y > last + 4) sig.classList.add('away');
-    else if (y < last - 4) sig.classList.remove('away');
+    if (y < 120) set(false);
+    else if (y > last + 4) set(true);
+    else if (y < last - 4) set(false);
     last = y;
+    idle();
   }, { passive: true });
-  sig.addEventListener('focus', () => sig.classList.remove('away'));
+  sig.addEventListener('focus', () => { set(false); idle(); });
+  view.addEventListener('focusin', idle); view.addEventListener('pointerover', e => { if (e.target.closest('.sig, .psw')) idle(); });
+});
+document.querySelectorAll('.joined').forEach(view => {
+  const k = view.id.slice(2), details = view.querySelector('.page');
+  const sig = view.querySelector('.sig'), btn = view.querySelector('.totop');
+  const THRESHOLD = 300; // px scrolled into the project details before the button fades in
+  const intro = view.querySelector('.intro'); intro.tabIndex = -1;
+  /* project switcher: built live, placed over the intro at Figma y 780 (frame 1440 × 900), sticks at 72 px from the top */
+  const PROJECTS = [['wm', 'Massif'], ['wy', 'YAY'], ['wh', 'Heima']], me = intro.id.slice(2);
+  const idx = PROJECTS.findIndex(p => p[0] === me);
+  const psw = document.createElement('nav'); psw.className = 'psw'; psw.setAttribute('aria-label', 'Projects');
+  psw.innerHTML = `<span class="n" aria-hidden="true"><b>0${idx + 1}</b> / 03</span><span class="d" aria-hidden="true"></span>` +
+    PROJECTS.map(([to, name]) => to === me ? `<span aria-current="page">${name}</span>` : `<a href="#${to}">${name}</a>`).join('');
+  view.appendChild(psw);
+  /* Scrolling down past the intro, the switcher simply scrolls away with the page (no pause at the top).
+     It pins at 72 px only when the signature comes back (scroll up), and from then on fades out/in with the signature. */
+  let pinned = false;
+  const placePsw = () => {
+    const s = Math.min(innerWidth / 1440, innerHeight / 900); // same scale as the intro stage
+    const natural = intro.getBoundingClientRect().top + innerHeight / 2 + (780 - 450) * s;
+    const sigAway = sig.classList.contains('away');
+    const was = pinned;
+    if (natural > 72) pinned = false;
+    else if (!sigAway) pinned = true;
+    if (pinned && !was && natural < 72 - 48) { // came back from off-screen: start hidden so it fades in like the signature
+      psw.style.transition = 'none'; psw.classList.add('away', 'stuck'); psw.style.top = '72px'; psw.offsetWidth; psw.style.transition = '';
+    }
+    psw.style.top = (pinned ? 72 : natural) + 'px';
+    psw.style.transform = `translateX(-50%) scale(${pinned ? 1 : s})`;
+    psw.classList.toggle('stuck', pinned);
+    psw.classList.toggle('away', pinned && sigAway);
+  };
+  psw.addEventListener('focusin', () => { sig.classList.remove('away'); placePsw(); });
+  view.addEventListener('sigchange', placePsw);
+  addEventListener('resize', placePsw);
+  new ResizeObserver(placePsw).observe(view); // re-place when the view is shown
+  const update = () => {
+    placePsw();
+    const y = view.scrollTop;
+    const navyTop = details.getBoundingClientRect().top + details.offsetHeight * SCREENS[k].navy / SCREENS[k].h; // in the window
+    sig.classList.toggle('dark', y < details.offsetTop - 120 || navyTop < 72 + 93);
+    btn.classList.toggle('on', y > details.offsetTop + THRESHOLD);
+    btn.classList.toggle('over-navy', navyTop < innerHeight - 72);
+  };
+  view.addEventListener('scroll', update, { passive: true });
+  update();
+  /* a native <button>: Tab reaches it, Enter and Space activate it */
+  btn.addEventListener('click', () => {
+    view.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    intro.focus({ preventScroll: true }); // keyboard focus moves to the top too, not left on the hidden button
+    history.replaceState(null, '', '#' + intro.id.slice(2));
+  });
 });
 
 /* sunflower shadows — first screen only */
@@ -466,4 +660,20 @@ const light = (() => {
 })();
 
 show();
+
+/* first load: wait for what the first screen shows (its images, the photo behind a project intro, the font), max 4 s */
+{
+  const root = document.documentElement, v = document.querySelector('.view.on'), waits = [document.fonts.ready];
+  const load = src => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; });
+  if (v) {
+    v.querySelectorAll('img').forEach(im => {
+      const b = im.getBoundingClientRect();
+      if (b.width && b.bottom > 0 && b.top < innerHeight) waits.push(im.complete ? 0 : new Promise(r => { im.addEventListener('load', r); im.addEventListener('error', r); }));
+    });
+    v.querySelectorAll('.intro').forEach(el => { const m = getComputedStyle(el).backgroundImage.match(/url\("?(.*?)"?\)/); if (m) waits.push(load(m[1])); });
+  }
+  const reveal = () => { if (!root.classList.contains('wait')) return; root.classList.add('ready'); root.classList.remove('wait'); };
+  Promise.all(waits).then(() => setTimeout(reveal, 30));
+  setTimeout(reveal, 4000);
+}
 </script>
