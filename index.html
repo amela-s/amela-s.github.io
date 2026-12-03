@@ -839,6 +839,8 @@ addEventListener('resize', scaleCarousels);
   const mtoast = document.querySelector('.mtoast'); let mtimer;
   document.querySelector('.mmail').addEventListener('click', async () => {
     toast.classList.remove('on'); await copy(); clearTimeout(timer); toast.classList.remove('on');
+    const mm = document.querySelector('.mmail'); /* sit above the email, right-aligned with it (works when it wraps too) */
+    mtoast.style.left = Math.max(0, mm.offsetLeft + mm.offsetWidth - mtoast.offsetWidth) + 'px'; mtoast.style.top = (mm.offsetTop - mtoast.offsetHeight - 4) + 'px'; mtoast.style.bottom = 'auto'; mtoast.style.marginBottom = '0';
     mtoast.classList.add('on'); clearTimeout(mtimer); mtimer = setTimeout(() => mtoast.classList.remove('on'), 1800);
   });
   const row = document.createElement('div');
