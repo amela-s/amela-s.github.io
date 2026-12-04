@@ -247,6 +247,7 @@
   /* intro: the e-mail copies the address on click */
   .copy { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
   /* fixed top-right, scaling with the window like the signature */
+  .cpy { width: .72em; height: .72em; margin-left: 3px; vertical-align: 0; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
   .contact { position: fixed; z-index: 3; right: 72px; top: 99px; display: flex; gap: 28px; }
   .contact a, .contact button { padding: 10px 0; border: 0; background: none; cursor: pointer; text-decoration: none;
            font: 400 16px/1.25 "Instrument Sans", system-ui, sans-serif; color: rgba(255,255,255,.7); transition: color .2s; }
@@ -341,7 +342,7 @@
           <a href="cv/Amela-Sporis-CV.pdf" download="Amela-Sporis-CV.pdf" aria-label="Download CV (PDF)">CV <span class="ar" aria-hidden="true">↓</span></a>
           <a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a>
         </div>
-        <button type="button" class="mmail" title="Copy email" aria-label="Copy email address amela.sporis@gmail.com">amela.sporis@gmail.com</button>
+        <button type="button" class="mmail" title="Copy email" aria-label="Copy email address amela.sporis@gmail.com">Email <svg class="cpy" viewBox="1 1 13 13" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg></button>
         <div class="mtoast" role="status">Email copied</div>
       </div>
   </div>
@@ -847,7 +848,7 @@ addEventListener('resize', scaleCarousels);
   row.className = 'contact';
   row.innerHTML = '<a href="cv/Amela-Sporis-CV.pdf" download="Amela-Sporis-CV.pdf" aria-label="Download CV (PDF)">CV <span class="ar" aria-hidden="true">↓</span></a>'
     + '<a href="https://www.linkedin.com/in/amela-sporis/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a>'
-    + `<button type="button" title="Copy email" aria-label="Copy email address ${EMAIL}">${EMAIL}</button>`;
+    + `<button type="button" title="Copy email" aria-label="Copy email address ${EMAIL}">Email <svg class="cpy" viewBox="1 1 13 13" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg></button>`;
   row.querySelector('button').addEventListener('click', copy);
   document.getElementById('v-home').appendChild(row);
 }
