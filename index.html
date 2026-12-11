@@ -1469,7 +1469,31 @@ const light = (() => {
   const zoomOf = () => { const fit = big.offsetWidth || 1; return Math.min(Math.max(2, big.naturalWidth / devicePixelRatio / fit), big.naturalWidth / fit); };
   const unzoom = () => { big.classList.remove('zoomed'); big.style.transformOrigin = ''; };
   const canZoom = () => { const ok = !mob() && big.naturalWidth && zoomOf() >= 1.25; big.classList.toggle('can-zoom', !!ok); return ok; };
-  big.addEventListener('load', canZoom);
+  /* some screenshots were exported with rounded corners on a light background; in the zoom view the corners are rounded
+     at least that much, so no light specks show on the dark screen. The baked corner is measured along the diagonal */
+  const cornerCv = document.createElement('canvas'); cornerCv.width = cornerCv.height = 48;
+  const fitCorners = () => {
+    big.style.borderRadius = '';
+    if (big.classList.contains('phone') || !big.naturalWidth) return;
+    try {
+      const W = big.naturalWidth, H = big.naturalHeight, x = cornerCv.getContext('2d', { willReadFrequently: true });
+      const base = parseFloat(getComputedStyle(big).borderTopLeftRadius), scale = big.offsetWidth / W;
+      /* top-left, top-right, bottom-right, bottom-left (the order border-radius uses); each corner is read as if it were top-left */
+      const r = [[0, 0, 1, 1], [W - 48, 0, -1, 1], [W - 48, H - 48, -1, -1], [0, H - 48, 1, -1]].map(([sx, sy, fx, fy]) => {
+        x.setTransform(fx, 0, 0, fy, fx < 0 ? 48 : 0, fy < 0 ? 48 : 0); x.clearRect(0, 0, 48, 48);
+        x.drawImage(big, sx, sy, 48, 48, 0, 0, 48, 48); x.setTransform(1, 0, 0, 1, 0, 0);
+        const d = x.getImageData(0, 0, 48, 48).data, c0 = [d[0], d[1], d[2]];
+        if (Math.min(...c0) < 200) return base; /* the corner is not a light background */
+        let k = 1; while (k < 47) { const i = (k * 48 + k) * 4; if (Math.max(Math.abs(d[i] - c0[0]), Math.abs(d[i + 1] - c0[1]), Math.abs(d[i + 2] - c0[2])) > 24) break; k++; }
+        /* a baked corner is a few pixels deep on the diagonal; deeper light areas are part of the picture (photos, white screens) */
+        if (k < 2 || k > 16) return base;
+        return Math.max(base, (k + 1) / (1 - Math.SQRT1_2) * scale + 1);
+      });
+      if (r.some(v => v > base)) big.style.borderRadius = r.map(v => v.toFixed(1) + 'px').join(' ');
+    } catch (e) { /* the image could not be read: keep the default corners */ }
+  };
+  big.addEventListener('load', () => { canZoom(); fitCorners(); });
+  addEventListener('resize', () => { if (!lb.hidden) fitCorners(); });
   const aim = e => { const x = (e.clientX - big.offsetLeft - sc.offsetLeft) / big.offsetWidth, y = (e.clientY - big.offsetTop - sc.offsetTop) / big.offsetHeight;
     big.style.transformOrigin = `${Math.min(100, Math.max(0, x * 100))}% ${Math.min(100, Math.max(0, y * 100))}%`; };
   big.addEventListener('click', e => {
@@ -1501,7 +1525,7 @@ const light = (() => {
     lb.classList.remove('on'); timer = setTimeout(() => { lb.hidden = true; big.removeAttribute('src'); }, 200);
     const last = group[at]; /* the carousel or row on the page follows to the last image seen */
     if (last && last !== from) { const sc2 = last.closest('.car-vp, .mphones, .hx-phones'); sc2?.scrollTo({ left: last.getBoundingClientRect().left - sc2.getBoundingClientRect().left + sc2.scrollLeft - 20 }); }
-    (last || from)?.focus?.({ preventScroll: true });
+    (last?.offsetParent ? last : from)?.focus?.({ preventScroll: true });
   };
   lb.querySelector('.lb-x').addEventListener('click', closeLb);
   prevB.addEventListener('click', () => { if (at > 0) showAt(at - 1, -1); });
@@ -1542,6 +1566,14 @@ const light = (() => {
   document.addEventListener('click', e => {
     const im = e.target.closest(ZOOMABLE);
     if (!im || lb.contains(im) || Math.hypot(e.clientX - px, e.clientY - py) > 6) return;
+    /* desktop: a row of phones is one picture on the page background; the zoom shows its phones one by one
+       (the same screens the phone layout uses), starting with the phone that was clicked */
+    const row = !mob() && im.closest('.mrow'), list = row && row.nextElementSibling?.classList.contains('mphones') && row.nextElementSibling;
+    if (list) {
+      const rowImgs = [...row.querySelectorAll('img')], b = im.getBoundingClientRect(), per = list.children.length / rowImgs.length;
+      const n = rowImgs.indexOf(im) * per + Math.min(per - 1, Math.floor((e.clientX - b.left) / b.width * per));
+      openLb(list.children[n]); from = im; return;
+    }
     openLb(im);
   });
   /* desktop carousels keep their own keyboard control (←/→), so their hidden slides are not tab stops */
