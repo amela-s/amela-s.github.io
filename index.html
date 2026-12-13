@@ -434,6 +434,11 @@
     .mbar { display: block; position: fixed; z-index: 10; left: 0; right: 0; top: 0; padding-top: var(--safe-top); background: var(--paper);
             border-bottom: 1px solid #e5e5e5; translate: 0 -100%; transition: translate var(--morph) var(--mease); }
     .mbar.on { translate: 0 0; }
+    /* like the desktop switcher: the bar (with the pill in it) slides away on scroll down and comes back on scroll up */
+    .mbar.on.hid { translate: 0 -100%; }
+    .mpsw.stuck.hid { translate: 0 calc(-1 * (var(--safe-top) + var(--bar-h))); }
+    /* "slide" is added only once the pill sits in the bar, so its move into the bar (FLIP) never animates translate */
+    .mpsw.stuck.slide { transition: translate var(--morph) var(--mease), background-color var(--morph) var(--mease), box-shadow var(--morph) var(--mease), height var(--morph) var(--mease), padding var(--morph) var(--mease), font-size var(--morph) var(--mease); }
     .mback { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin: 10px 0 10px 4px; padding: 0 20px 0 16px; border-radius: 999px;
              color: #17241b; text-decoration: none; font: 500 15px/20px "Instrument Sans", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     .mback:active { background: #dfdbd6; }
@@ -1426,7 +1431,22 @@ const light = (() => {
       anim = psw.animate([{ transform: `translate(${dx}px, ${first.top - last.top}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
     };
     const slot = hero.querySelector('.mslot');
-    view.addEventListener('scroll', () => { if (mob()) setStuck(slot.getBoundingClientRect().top < bar.offsetHeight); }, { passive: true });
+    /* hide on scroll down, show on scroll up; a direction counts only after 16 px of steady movement (no flicker) */
+    let hid = false, lastY = 0, dir = 0, from = 0;
+    const setHid = h => { if (h === hid) return; hid = h; psw.classList.add('slide'); bar.classList.toggle('hid', h); psw.classList.toggle('hid', h); };
+    view.addEventListener('scroll', () => {
+      if (!mob()) return;
+      const was = stuck; setStuck(slot.getBoundingClientRect().top < bar.offsetHeight);
+      const y = view.scrollTop, dd = Math.sign(y - lastY);
+      if (dd && dd !== dir) { dir = dd; from = lastY; }
+      if (stuck && !was) from = y; // the pill has just moved into the bar: count the next 16 px from here
+      lastY = y;
+      if (!stuck) { hid = false; bar.classList.remove('hid'); psw.classList.remove('hid', 'slide'); }
+      else if (document.body.classList.contains('msheet-open')) setHid(false);
+      else if (dir > 0 && y - from > 16) setHid(true);
+      else if (dir < 0 && from - y > 16) setHid(false);
+    }, { passive: true });
+    bar.addEventListener('focusin', () => setHid(false)); psw.addEventListener('focusin', () => setHid(false));
     psw.addEventListener('click', e => { if (stuck) { e.preventDefault(); openSheet(true); } });
     psw.addEventListener('keydown', e => { if (stuck && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(true); } });
   });
