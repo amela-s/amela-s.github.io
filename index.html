@@ -1418,31 +1418,39 @@ const light = (() => {
 
     /* FLIP: the pill changes its place at once, then a transform carries it from the old spot; its size and colours ease by CSS */
     let stuck = false, anim = null;
-    const setStuck = on => {
+    const setStuck = (on, flip = true) => {
       if (on === stuck) return; stuck = on;
       const first = psw.getBoundingClientRect(); anim?.cancel();
       psw.classList.toggle('stuck', on); bar.classList.toggle('on', on);
       bar.querySelector('a').tabIndex = on ? 0 : -1;
       if (on) { psw.setAttribute('role', 'button'); psw.tabIndex = 0; psw.setAttribute('aria-haspopup', 'dialog'); psw.setAttribute('aria-label', `Projects menu, ${name} (0${i + 1} of 03)`); }
       else { psw.removeAttribute('role'); psw.removeAttribute('tabindex'); psw.removeAttribute('aria-haspopup'); psw.setAttribute('aria-label', 'Projects'); }
-      if (reduce || !view.classList.contains('on') || !first.width) return;
+      if (!flip || reduce || !view.classList.contains('on') || !first.width) return;
       const last = psw.getBoundingClientRect();
       const dx = on ? first.right - last.right : (first.left + first.width / 2) - (last.left + last.width / 2);
       anim = psw.animate([{ transform: `translate(${dx}px, ${first.top - last.top}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
     };
     const slot = hero.querySelector('.mslot');
-    /* hide on scroll down, show on scroll up; a direction counts only after 16 px of steady movement (no flicker) */
+    /* Like the desktop switcher: scrolling down past the hero, the pill simply scrolls away with it and the bar stays hidden.
+       Scrolling up, the bar slides in with the pill in it; from then on it hides on scroll down and comes back on scroll up.
+       A direction counts only after 16 px of steady movement (no flicker). */
     let hid = false, lastY = 0, dir = 0, from = 0;
     const setHid = h => { if (h === hid) return; hid = h; psw.classList.add('slide'); bar.classList.toggle('hid', h); psw.classList.toggle('hid', h); };
     view.addEventListener('scroll', () => {
       if (!mob()) return;
-      const was = stuck; setStuck(slot.getBoundingClientRect().top < bar.offsetHeight);
       const y = view.scrollTop, dd = Math.sign(y - lastY);
       if (dd && dd !== dir) { dir = dd; from = lastY; }
-      if (stuck && !was) from = y; // the pill has just moved into the bar: count the next 16 px from here
       lastY = y;
-      if (!stuck) { hid = false; bar.classList.remove('hid'); psw.classList.remove('hid', 'slide'); }
-      else if (document.body.classList.contains('msheet-open')) setHid(false);
+      const past = slot.getBoundingClientRect().top < bar.offsetHeight; // the pill's place in the hero is under the bar
+      if (!past) {
+        if (stuck) { hid = false; bar.classList.remove('hid'); psw.classList.remove('hid', 'slide'); setStuck(false); } // back into the hero
+      } else if (!stuck) {
+        if (dir < 0 || document.body.classList.contains('msheet-open')) {
+          /* dock out of sight (no morph, no transition), then slide bar and pill in together */
+          hid = true; psw.classList.remove('slide'); bar.classList.add('hid'); psw.classList.add('hid');
+          setStuck(true, false); psw.offsetWidth; setHid(false); from = y;
+        }
+      } else if (document.body.classList.contains('msheet-open')) setHid(false);
       else if (dir > 0 && y - from > 16) setHid(true);
       else if (dir < 0 && from - y > 16) setHid(false);
     }, { passive: true });
