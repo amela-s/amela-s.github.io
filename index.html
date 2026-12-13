@@ -346,6 +346,7 @@
   .mrow, .hx-st .mk { display: contents; } /* wrappers that only matter on phones */
   .mphones { display: none; } /* phones: each phone screen as its own image */
   /* photo zoom (phones): the image sits on a dark screen with room around it; pinch to zoom */
+  .lb:focus { outline: none; }
   .lb { position: fixed; inset: 0; z-index: 50; background: #0c120e; opacity: 0; transition: opacity .2s ease; }
   .lb[hidden] { display: none; }
   .lb.on { opacity: 1; }
@@ -1452,7 +1453,7 @@ const light = (() => {
   /* photo zoom: the image opens on a dark screen with room around it (close button above it, never on top of it);
      zooming is the phone's own pinch zoom; swipe left/right goes through a carousel or a row of phones, swipe down closes */
   const lb = document.createElement('div'); lb.className = 'lb'; lb.hidden = true;
-  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged image');
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged image'); lb.tabIndex = -1;
   lb.innerHTML = `<div class="lb-sc"><img alt=""></div><button type="button" class="lb-x" aria-label="Close">${icon('M5 5L15 15M15 5L5 15', 1.8)}</button><button type="button" class="lb-a lb-p" aria-label="Previous image" hidden>${icon('M12.5 15L7.5 10L12.5 5', 1.8)}</button><button type="button" class="lb-a lb-nx" aria-label="Next image" hidden>${icon('M7.5 5L12.5 10L7.5 15', 1.8)}</button><p class="lb-n" aria-live="polite"></p>`;
   document.body.appendChild(lb);
   const sc = lb.querySelector('.lb-sc'), big = sc.querySelector('img'), count = lb.querySelector('.lb-n');
@@ -1511,13 +1512,14 @@ const light = (() => {
     big.style.transform = big.style.transform || ''; big.style.opacity = '';
     if (dir && !reduce) big.animate([{ transform: `translateX(${dir * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.22,.8,.24,1)' });
   };
-  const openLb = im => {
+  const openLb = (im, kb = false) => {
     clearTimeout(timer); from = im;
     const set = im.closest('.car-track, .mphones, .hx-phones');
     group = set ? [...set.querySelectorAll('img')] : [im];
     showAt(group.indexOf(im));
     lb.hidden = false; requestAnimationFrame(() => lb.classList.add('on'));
-    lb.querySelector('.lb-x').focus({ preventScroll: true });
+    /* keyboard: focus (and its ring) on Close; mouse or touch: focus the dialog itself, so no ring shows */
+    (kb ? lb.querySelector('.lb-x') : lb).focus({ preventScroll: true });
   };
   const closeLb = () => {
     unzoom();
@@ -1578,7 +1580,7 @@ const light = (() => {
   });
   /* desktop carousels keep their own keyboard control (←/→), so their hidden slides are not tab stops */
   const tabbable = () => document.querySelectorAll(ZOOMABLE).forEach(im => { if (mob() || !im.closest('.car-track')) { im.tabIndex = 0; im.setAttribute('role', 'button'); } else { im.removeAttribute('tabindex'); im.removeAttribute('role'); } });
-  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.(ZOOMABLE)) { e.preventDefault(); openLb(e.target); } });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.(ZOOMABLE)) { e.preventDefault(); openLb(e.target, true); } });
   tabbable(); matchMedia('(max-width: 760px)').addEventListener('change', tabbable);
 }
 
